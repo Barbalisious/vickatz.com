@@ -31,4 +31,7 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://vickatz.com/background.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vickatz.com/en/background.html"/>
   </url>
+  <url>
+    <loc>https://vickatz.com/custody/</loc>
+  </url>
 </urlset>

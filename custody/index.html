@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מתכנן זמני שהות | ויקי כץ</title>
+<meta name="description" content="כלי חינמי לתכנון זמני שהות בין שני בתים: בחירת מודל, צביעת ימים בלחיצה, מדדים בזמן אמת, שיתוף בקישור וייצוא ליומן. התוכנית נשמרת רק בדפדפן.">
+<link rel="canonical" href="https://vickatz.com/custody/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://vickatz.com/custody/">
+<meta property="og:title" content="מתכנן זמני שהות">
+<meta property="og:description" content="תכנון חלוקת ימים בין שני בתים: מודלים מוכנים, צביעה בלחיצה, מדדים, שיתוף וייצוא ליומן. חינם, בלי הרשמה.">
+<meta name="theme-color" content="#d4523a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!-- מדידת תנועה (GoatCounter, בלי עוגיות). להפעלה: להירשם ב-goatcounter.com, להחליף את YOURCODE בקוד האתר ולהסיר את סימני ההערה.
+<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141416);--ink:light-dark(#1b1b1f,#f1f0ee);--mute:light-dark(#62626a,#a4a3aa);
+  --line:light-dark(#e3e1dc,#2e2e33);--panel:light-dark(#f6f5f2,#1d1d21);
+  --a:light-dark(#d4523a,#d65c45);--b:light-dark(#3b6cd4,#4a7bdc);--on:#fff}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.layout{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 310px}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 15px Rubik,sans-serif;padding:9px 13px;border-radius:9px;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 2px #0002}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.da{background:var(--a)}.db{background:var(--b)}
+.dt{background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
+select,.btn,input{font:500 15px Rubik,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+select,.btn{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover,select:hover{border-color:var(--mute)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+details.set{border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:var(--panel)}
+details.set summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none;display:flex;align-items:center;gap:8px}
+details.set summary::-webkit-details-marker{display:none}
+details.set summary::before{content:"⚙";font-size:15px}
+.fields{display:grid;gap:12px;padding:0 14px 14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.fields label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.fields input{width:100%}
+.quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.chip{font:500 14px Rubik,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--mute)}
+.hint{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
+.month{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px;flex-wrap:wrap}
+.month h2{margin:0;font-size:24px;font-weight:700}
+.month .nav{display:flex;gap:6px}
+.month .nav .arrow{width:44px;padding:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;user-select:none;touch-action:none}
+.wd{font-size:13px;color:var(--mute);text-align:center;padding-bottom:4px;font-weight:500}
+.day{position:relative;aspect-ratio:1/0.9;border-radius:10px;padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s;overflow:hidden}
+.day:active{transform:scale(.96)}
+.day .n{font-weight:700;font-size:clamp(14px,2vw,19px);line-height:1}
+.day .who{font-size:13px;font-weight:500;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day.a{background:var(--a);color:var(--on)}.day.b{background:var(--b);color:var(--on)}
+.day.out{opacity:.28}
+.day.edited::after{content:"";position:absolute;top:7px;inset-inline-end:7px;width:7px;height:7px;border-radius:50%;background:var(--on);opacity:.9}
+.day.hand::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--ink)}
+.day.today{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.day{padding:4px 5px;border-radius:8px}.day .who{display:none}.grid{gap:3px}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.notch{width:14px;height:14px;border-radius:3px;background:var(--panel);border:1px solid var(--line);box-shadow:inset -4px 0 0 var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;align-self:start}
+@media(min-width:900px){.panel{position:sticky;top:16px}}
+.panel h3{margin:0 0 12px;font-size:17px;font-weight:700}
+.split{display:flex;height:34px;border-radius:9px;overflow:hidden;margin-bottom:8px}
+.split div{display:flex;align-items:center;padding:0 10px;color:var(--on);font-weight:700;white-space:nowrap;transition:flex .25s}
+.split .a{background:var(--a)}.split .b{background:var(--b);justify-content:flex-end}
+.rows{display:grid;grid-template-columns:auto max-content max-content;gap:8px 14px;margin:14px 0 4px;font-size:15px}
+.rows .h{color:var(--mute);font-size:13px;max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .r{text-align:left;font-variant-numeric:tabular-nums;font-weight:500}
+.desc{font-size:14px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tools .btn{flex:1 1 auto}
+.group-t{font-size:13px;color:var(--mute);margin:18px 0 0;font-weight:500}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+footer a{color:var(--ink);font-weight:500}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.print-only{display:none}
+@media print{
+  :root{color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,details.set,.tools,.group-t,.nav,.legend .ed,footer .cta,.toast,.sub,.no-print{display:none!important}
+  .print-only{display:block}
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;break-inside:avoid}
+  .day.today{outline:none}
+  .band{padding:0}
+  body{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>מתכנן זמני שהות</h1>
+  <p class="sub">כלי חינמי לתכנון חלוקת הימים בין שני בתים. אפשר לבחור מודל מוכן, לצבוע ימים בלחיצה או בגרירה, ולראות את המדדים מתעדכנים בזמן אמת. התוכנית נשמרת רק בדפדפן הזה ולא נשלחת לשום שרת.</p>
+
+  <details class="set" id="settings">
+    <summary>הגדרות: שמות ותאריך התחלה</summary>
+    <div class="fields">
+      <label>שם הורה א׳<input id="n1" maxlength="16" autocomplete="off"></label>
+      <label>שם הורה ב׳<input id="n2" maxlength="16" autocomplete="off"></label>
+      <label>תאריך התחלה<input id="start" type="date"></label>
+      <div class="quick" role="group" aria-label="מילוי מהיר של שמות">
+        <span>מילוי מהיר:</span>
+        <button class="chip" data-q="אמא|אבא">אמא · אבא</button>
+        <button class="chip" data-q="אבא|אמא">אבא · אמא</button>
+        <button class="chip" data-q="אמא|אמא">אמא · אמא</button>
+        <button class="chip" data-q="אבא|אבא">אבא · אבא</button>
+      </div>
+      <p class="hint">השבוע שבו נופל תאריך ההתחלה הוא השבוע הראשון במחזור. מודלים מתחלפים כל שבועיים לפיו.</p>
+    </div>
+  </details>
+
+  <div class="layout">
+    <section>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="מכחול">
+          <button data-brush="t" aria-pressed="true"><span class="dot dt"></span>היפוך</button>
+          <button data-brush="a" aria-pressed="false"><span class="dot da"></span><span class="nm-a"></span></button>
+          <button data-brush="b" aria-pressed="false"><span class="dot db"></span><span class="nm-b"></span></button>
+        </div>
+        <label for="preset" class="sr">מודל</label>
+        <select id="preset"></select>
+      </div>
+
+      <div class="month">
+        <h2 id="mtitle"></h2>
+        <div class="nav">
+          <button class="btn" id="cycle" aria-pressed="false"></button>
+          <button class="btn arrow" id="prev" aria-label="החודש הקודם">›</button>
+          <button class="btn arrow" id="next" aria-label="החודש הבא">‹</button>
+        </div>
+      </div>
+      <div class="grid" id="grid" role="grid" aria-label="לוח חודשי"></div>
+      <div class="legend">
+        <span><span class="dot da"></span><span class="nm-a"></span></span>
+        <span><span class="dot db"></span><span class="nm-b"></span></span>
+        <span><span class="notch"></span>יום מעבר</span>
+        <span class="ed"><span class="dot" style="background:var(--mute);width:8px;height:8px"></span>שונה ידנית</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h3 id="ptitle"></h3>
+      <div class="split"><div class="a" id="sa"></div><div class="b" id="sb"></div></div>
+      <div class="rows">
+        <span class="h"></span><span class="h r nm-a"></span><span class="h r nm-b"></span>
+        <span>ימים</span><span class="r" id="ca"></span><span class="r" id="cb"></span>
+        <span>ימי סופ״ש</span><span class="r" id="wa"></span><span class="r" id="wb"></span>
+        <span>הרצף הארוך</span><span class="r" id="la"></span><span class="r" id="lb"></span>
+        <span>הרצף הקצר</span><span class="r" id="ta"></span><span class="r" id="tb"></span>
+        <span>הפרידה הארוכה</span><span class="r" id="pa"></span><span class="r" id="pb"></span>
+      </div>
+      <div class="rows" style="grid-template-columns:auto max-content;margin-top:6px">
+        <span>מעברים בתקופה</span><span class="r" id="ho"></span>
+      </div>
+      <p class="desc" id="desc"></p>
+      <p class="note">סופ״ש = שישי ושבת. "הפרידה הארוכה" היא מספר הימים הרצופים הגדול ביותר בלי לראות את אותו הורה.</p>
+
+      <p class="group-t">עריכה</p>
+      <div class="tools">
+        <button class="btn" id="undo" disabled>ביטול פעולה</button>
+        <button class="btn" id="swap">החלפה בין ההורים</button>
+        <button class="btn" id="reset">איפוס שינויים</button>
+      </div>
+      <p class="group-t">שיתוף וייצוא</p>
+      <div class="tools">
+        <button class="btn primary" id="share">שיתוף בקישור</button>
+        <button class="btn" id="png">הורדה כתמונה</button>
+        <button class="btn" id="ics">ייצוא ליומן</button>
+        <button class="btn" id="print">הדפסה</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>נבנה על ידי <a href="https://vickatz.com/">ויקי כץ</a> · פיתוח סוכני AI והטמעת מערכות</span>
+    <span class="cta">יש רעיון לכלי? <a href="mailto:avodat.nemalim@gmail.com?subject=%D7%9E%D7%AA%D7%9B%D7%A0%D7%9F%20%D7%96%D7%9E%D7%A0%D7%99%20%D7%A9%D7%94%D7%95%D7%AA">בואו נדבר</a></span>
+    <span class="print-only">vickatz.com/custody</span>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const DAY=864e5, KEY='custody-planner-v3';
+const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const flip=w=>w==='a'?'b':'a';
+// patterns: d = weekday (0=Sunday), w = week of the two-week cycle (0/1)
+const PRE={
+  '2354':{l:'2-3-5-4 · סופ״ש לסירוגין עם רצפים ארוכים',d:'מחזור של שבועיים עם רצפים של 2, 3, 5 ו-4 ימים. 4 מעברים בכל מחזור, וכל סופ״ש שני אצל כל הורה.',
+    f:(d,w)=>[['a','a','b','b','b','a','a'],['a','a','a','b','b','b','b']][w][d]},
+  '2255':{l:'2-2-5-5',d:'ימים קבועים באמצע השבוע (א׳–ב׳ וג׳–ד׳) ורצף של 5 ימים שכולל סופ״ש לסירוגין.',
+    f:(d,w)=>d<=1?'a':d<=3?'b':(w?'b':'a')},
+  '3443':{l:'3-4-4-3',d:'רצפים של 3 ו-4 ימים. פחות מעברים, וכל הורה מקבל רצף ארוך אחד בשבוע.',
+    f:(d,w)=>d<(w?4:3)?'a':'b'},
+  '223':{l:'2-2-3',d:'הרבה מעברים ורצפים קצרים. מתאים בדרך כלל לילדים צעירים, שקשה להם להיות זמן ארוך בלי לראות הורה.',
+    f:(d,w)=>{const o=['a','a','b','b','a','a','a'][d];return w?flip(o):o}},
+  'week':{l:'שבוע-שבוע',d:'מעבר אחד בשבוע. מעט מעברים, אבל שבוע שלם בלי לראות כל הורה.',
+    f:(d,w)=>w?'b':'a'},
+  'blank':{l:'לוח ריק',d:'כל הימים אצל הורה א׳. נקודת התחלה לצביעה ידנית.',
+    f:()=>'a'}
+};
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const now=new Date(), TODAY=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const DEF={n1:'הורה א׳',n2:'הורה ב׳',start:iso(TODAY-new Date(TODAY).getUTCDay()*DAY),preset:'2354',swap:false,edits:{},y:now.getFullYear(),m:now.getMonth(),cycle:false};
+let st=Object.assign({},DEF);
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const name=w=>(w==='a'?st.n1:st.n2).trim()||(w==='a'?DEF.n1:DEF.n2);
+const anchor=()=>{const s=parse(st.start);return s-new Date(s).getUTCDay()*DAY};
+const track=p=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'custody-'+p,title:p,event:true})}catch(e){}};
+let brush='t',hist=[],dragTo=null;
+
+function base(t){const n=Math.round((t-anchor())/DAY),w=((Math.floor(n/7)%2)+2)%2,d=((n%7)+7)%7;const o=PRE[st.preset].f(d,w);return st.swap?flip(o):o}
+function who(t){return st.edits[iso(t)]||base(t)}
+function range(){if(st.cycle){const a=anchor();return [a,a+27*DAY]}return [Date.UTC(st.y,st.m,1),Date.UTC(st.y,st.m+1,0)]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function push(){hist.push(JSON.stringify({edits:st.edits,swap:st.swap,preset:st.preset}));if(hist.length>60)hist.shift();$('undo').disabled=false}
+const dd=n=>n===1?'יום אחד':n===2?'יומיים':n+' ימים';
+const title=()=>{const [f]=range();return st.cycle?'מחזור לדוגמה (4 שבועות)':new Date(f).toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'})};
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+
+function render(){
+  const [first,last]=range(),start=first-new Date(first).getUTCDay()*DAY;
+  const cells=Math.ceil(((last-start)/DAY+1)/7)*7;
+  document.querySelectorAll('.nm-a').forEach(e=>e.textContent=name('a'));
+  document.querySelectorAll('.nm-b').forEach(e=>e.textContent=name('b'));
+  $('preset').options[[...$('preset').options].findIndex(o=>o.value==='blank')].textContent='לוח ריק (הכול אצל '+name('a')+')';
+  $('mtitle').textContent=title();$('ptitle').textContent=title();
+  $('preset').value=st.preset;$('desc').textContent=PRE[st.preset].d;
+  $('cycle').setAttribute('aria-pressed',st.cycle);$('cycle').textContent=st.cycle?'חזרה ללוח החודשי':'תצוגת מחזור';
+  $('prev').disabled=$('next').disabled=st.cycle;
+  let h=WD.map(x=>'<div class="wd" role="columnheader">'+x+'</div>').join('');
+  for(let i=0;i<cells;i++){
+    const t=start+i*DAY,w=who(t),k=iso(t),inM=st.cycle||new Date(t).getUTCMonth()===new Date(first).getUTCMonth();
+    const label=st.cycle?i+1:new Date(t).getUTCDate();
+    const hand=w!==who(t-DAY);
+    const aria=new Date(t).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', אצל '+name(w)+(hand?', יום מעבר':'');
+    h+='<div class="day '+w+(inM?'':' out')+(st.edits[k]?' edited':'')+(hand?' hand':'')+(t===TODAY&&!st.cycle?' today':'')+'" data-t="'+t+'" tabindex="0" role="gridcell" aria-label="'+esc(aria)+'"><span class="n">'+label+'</span><span class="who">'+esc(name(w))+'</span></div>';
+  }
+  $('grid').innerHTML=h;stats();save();
+}
+
+function calc(first,last){
+  const lo=first-14*DAY,hi=last+14*DAY;
+  const c={a:0,b:0},we={a:0,b:0},run={a:0,b:0},sh={a:99,b:99};let ho=0,cur=null,len=0,rs=0;
+  // runs measured with a two-week margin, so stretches crossing the edges count in full
+  const close=end=>{if(!cur||rs===lo||end>=hi||end<first||rs>last)return;run[cur]=Math.max(run[cur],len);sh[cur]=Math.min(sh[cur],len)};
+  for(let t=lo;t<=hi;t+=DAY){
+    const w=who(t);
+    if(w===cur)len++;else{close(t-DAY);cur=w;len=1;rs=t}
+    if(t>=first&&t<=last){c[w]++;if(new Date(t).getUTCDay()>=5)we[w]++;if(t>first&&w!==who(t-DAY))ho++}
+  }
+  close(hi);
+  return {c,we,run,sh,ho};
+}
+function stats(){
+  const [first,last]=range(),{c,we,run,sh,ho}=calc(first,last),tot=c.a+c.b;
+  $('sa').style.flex=c.a||.001;$('sb').style.flex=c.b||.001;
+  $('sa').textContent=c.a?Math.round(c.a/tot*100)+'%':'';$('sb').textContent=c.b?Math.round(c.b/tot*100)+'%':'';
+  $('ca').textContent=c.a;$('cb').textContent=c.b;$('wa').textContent=we.a;$('wb').textContent=we.b;
+  $('la').textContent=run.a?dd(run.a):'–';$('lb').textContent=run.b?dd(run.b):'–';
+  $('ta').textContent=sh.a<99?dd(sh.a):'–';$('tb').textContent=sh.b<99?dd(sh.b):'–';
+  $('pa').textContent=run.b?dd(run.b):'–';$('pb').textContent=run.a?dd(run.a):'–';
+  $('ho').textContent=ho;
+}
+
+function paint(el,first){
+  const t=+el.dataset.t,k=iso(t),cur=who(t);
+  const target=brush==='t'?(first?flip(cur):dragTo):brush;
+  if(first)dragTo=target;
+  if(cur===target)return;
+  if(target===base(t))delete st.edits[k];else st.edits[k]=target;
+  render();
+}
+let down=false,lastEl=null;
+const g=$('grid');
+g.addEventListener('pointerdown',e=>{const el=e.target.closest('.day');if(!el)return;down=true;push();lastEl=el.dataset.t;paint(el,true)});
+g.addEventListener('pointermove',e=>{if(!down)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.day');if(!el||el.dataset.t===lastEl)return;lastEl=el.dataset.t;paint(el,false)});
+addEventListener('pointerup',()=>{down=false;lastEl=null});
+g.addEventListener('keydown',e=>{const el=e.target.closest('.day');if(!el||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();const t=el.dataset.t;push();paint(el,true);g.querySelector('[data-t="'+t+'"]')?.focus()});
+
+// controls
+$('preset').innerHTML=Object.entries(PRE).map(([k,v])=>'<option value="'+k+'">'+v.l+'</option>').join('');
+document.querySelectorAll('[data-brush]').forEach(b=>b.onclick=()=>{brush=b.dataset.brush;document.querySelectorAll('[data-brush]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('preset').onchange=e=>{push();st.preset=e.target.value;st.edits={};render();track('preset-'+st.preset)};
+$('prev').onclick=()=>{st.m--;if(st.m<0){st.m=11;st.y--}render()};
+$('next').onclick=()=>{st.m++;if(st.m>11){st.m=0;st.y++}render()};
+$('cycle').onclick=()=>{st.cycle=!st.cycle;render()};
+$('swap').onclick=()=>{push();st.swap=!st.swap;for(const k in st.edits)st.edits[k]=flip(st.edits[k]);render()};
+$('reset').onclick=()=>{push();st.edits={};render()};
+$('undo').onclick=()=>{const p=hist.pop();if(p)Object.assign(st,JSON.parse(p));$('undo').disabled=!hist.length;render()};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();$('undo').click()}});
+$('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;
+// same-name pairs (אמא · אמא) get a numbered suffix so the two parents stay distinguishable
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let [x,y]=b.dataset.q.split('|');if(x===y){x+=' 1';y+=' 2'}st.n1=$('n1').value=x;st.n2=$('n2').value=y;render()});
+if(st.n1===DEF.n1&&st.n2===DEF.n2)$('settings').open=true;
+$('n1').oninput=e=>{st.n1=e.target.value;render()};
+$('n2').oninput=e=>{st.n2=e.target.value;render()};
+$('start').onchange=e=>{if(!e.target.value)return;push();st.start=e.target.value;const s=new Date(parse(st.start));st.y=s.getUTCFullYear();st.m=s.getUTCMonth();render()};
+
+// share link: the whole plan lives in the #fragment, which browsers never send to a server
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+function shareURL(){return location.origin+location.pathname+'#p='+enc({a:st.n1,b:st.n2,s:st.start,p:st.preset,w:st.swap?1:0,e:st.edits})}
+$('share').onclick=async()=>{
+  const url=shareURL();track('share');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'זמני שהות',url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('הקישור הועתק. מי שיפתח אותו יראה את אותה תוכנית.')}
+  catch(e){const i=document.createElement('input');i.value=url;document.body.append(i);i.select();try{document.execCommand('copy');toast('הקישור הועתק.')}catch(_){toast('לא הצלחתי להעתיק. אפשר להעתיק מסרגל הכתובת.');history.replaceState(null,'',url)}i.remove()}
+};
+if(location.hash.startsWith('#p=')){
+  try{const o=dec(location.hash.slice(3));
+    if(o.p&&PRE[o.p]){st.n1=o.a??st.n1;st.n2=o.b??st.n2;st.start=o.s||st.start;st.preset=o.p;st.swap=!!o.w;st.edits=o.e&&typeof o.e==='object'?o.e:{};st.cycle=false;
+      $('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;setTimeout(()=>toast('נפתחה תוכנית ששותפה בקישור'),300);track('open-shared')}
+  }catch(e){setTimeout(()=>toast('הקישור לא תקין, נטען הלוח האחרון'),300)}
+  history.replaceState(null,'',location.pathname+location.search);
+}
+
+// calendar export: one all-day event per stretch, 12 months from the visible period
+$('ics').onclick=()=>{
+  const [first]=range(),from=Math.max(st.cycle?first:Date.UTC(st.y,st.m,1),parse(st.start)),to=Date.UTC(new Date(from).getUTCFullYear(),new Date(from).getUTCMonth()+12,1);
+  const f=t=>iso(t).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//vickatz.com//custody planner//HE','CALSCALE:GREGORIAN','X-WR-CALNAME:זמני שהות'];
+  let s=from,cur=who(from);
+  for(let t=from+DAY;t<=to;t+=DAY){const w=t<to?who(t):null;if(w!==cur){L.push('BEGIN:VEVENT','UID:'+f(s)+'-'+cur+'@vickatz.com','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+f(s),'DTEND;VALUE=DATE:'+f(t),'SUMMARY:אצל '+name(cur).replace(/[,;\\]/g,' '),'TRANSP:TRANSPARENT','END:VEVENT');s=t;cur=w}}
+  L.push('END:VCALENDAR');
+  download(new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'}),'custody-plan.ics');
+  toast('קובץ היומן ירד. אפשר לייבא אותו ל-Google Calendar או לאאוטלוק.');track('ics');
+};
+function download(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+// image export, drawn on a canvas in a fixed light palette
+$('png').onclick=async()=>{
+  try{await Promise.all(['800 40px Rubik','700 22px Rubik','500 16px Rubik'].map(f=>document.fonts.load(f)))}catch(e){}
+  const [first,last]=range(),start=first-new Date(first).getUTCDay()*DAY,rows=Math.ceil(((last-start)/DAY+1)/7);
+  const W=1200,P=48,G=8,cw=(W-2*P-6*G)/7,ch=cw*.82,top=150,H=top+rows*(ch+G)+150;
+  const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const x=cv.getContext('2d');x.scale(2,2);x.direction='rtl';
+  const C={a:'#d4523a',b:'#3b6cd4',ink:'#1b1b1f',mute:'#62626a'};
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  x.textAlign='right';x.fillStyle=C.ink;x.font='800 40px Rubik,sans-serif';x.fillText(title(),W-P,P+36);
+  x.fillStyle=C.mute;x.font='500 18px Rubik,sans-serif';x.fillText('זמני שהות',W-P,P+66);
+  x.textAlign='center';x.font='500 16px Rubik,sans-serif';
+  WD.forEach((d,i)=>x.fillText(d,W-P-i*(cw+G)-cw/2,top-14));
+  for(let i=0;i<rows*7;i++){
+    const t=start+i*DAY,w=who(t),col=i%7,row=Math.floor(i/7),X=W-P-(col+1)*cw-col*G,Y=top+row*(ch+G);
+    const inM=st.cycle||new Date(t).getUTCMonth()===new Date(first).getUTCMonth();
+    x.globalAlpha=inM?1:.25;x.fillStyle=C[w];rr(X,Y,cw,ch,12);x.fill();
+    if(w!==who(t-DAY)){x.save();rr(X,Y,cw,ch,12);x.clip();x.fillStyle=C.ink;x.fillRect(X+cw-5,Y,5,ch);x.restore()}
+    x.fillStyle='#fff';x.textAlign='right';x.font='700 24px Rubik,sans-serif';x.fillText(st.cycle?i+1:new Date(t).getUTCDate(),X+cw-14,Y+32);
+    x.font='500 15px Rubik,sans-serif';let nm=name(w);while(x.measureText(nm).width>cw-24&&nm.length>1)nm=nm.slice(0,-1);x.fillText(nm,X+cw-14,Y+ch-14);
+    x.globalAlpha=1;
+  }
+  const {c,we}=calc(first,last);let lx=W-P,ly=top+rows*(ch+G)+40;x.textAlign='right';
+  ['a','b'].forEach(w=>{x.fillStyle=C[w];x.beginPath();x.arc(lx-9,ly-6,9,0,7);x.fill();x.fillStyle=C.ink;x.font='700 18px Rubik,sans-serif';
+    const s=name(w)+'  ·  '+c[w]+' ימים, '+we[w]+' ימי סופ״ש';x.fillText(s,lx-26,ly);lx-=x.measureText(s).width+70});
+  x.fillStyle=C.mute;x.font='400 14px Rubik,sans-serif';x.fillText('פס כהה = יום מעבר',W-P,ly+34);
+  x.textAlign='left';x.fillText('vickatz.com/custody',P,H-30);
+  cv.toBlob(b=>{download(b,'custody-'+(st.cycle?'cycle':st.y+'-'+String(st.m+1).padStart(2,'0'))+'.png');toast('התמונה ירדה.')},'image/png');track('png');
+};
+$('print').onclick=()=>{track('print');print()};
+
+render();
+}
+</script>
+</body>
+</html>
