@@ -87,7 +87,7 @@ function render(){
   document.querySelectorAll('.nm-a').forEach(e=>e.textContent=name('a'));
   document.querySelectorAll('.nm-b').forEach(e=>e.textContent=name('b'));
   $('mtitle').textContent=title();$('ptitle').textContent=title();
-  $('preset').value=st.preset;$('desc').textContent=T.pre[st.preset][1];$('ws').value=st.ws;
+  $('preset').value=st.preset;$('desc').innerHTML=esc(T.pre[st.preset][1]).replace(/(^|[^\w-])(\d(?:-\d)+)(?![\w-])/g,'$1<span class="mn" dir="ltr">$2</span>');$('ws').value=st.ws;
   $('v-cal').setAttribute('aria-pressed',!st.cycle);$('v-cyc').setAttribute('aria-pressed',st.cycle);
   $('prev').disabled=$('next').disabled=st.cycle;
   let h=wdOrder().map(x=>'<div class="wd" role="columnheader">'+x+'</div>').join('');

@@ -84,6 +84,22 @@ header.site-header{position:relative;top:auto;margin-top:18px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;font-family:Rubik,sans-serif;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;z-index:200}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .cp .print-only{display:none}
+/* model names like 2-2-5-5 inside Hebrew text: keep left-to-right and on one line */
+.cp .mn{unicode-bidi:isolate;white-space:nowrap}
+/* text section under the tool (explanations and FAQ) */
+.cp .guide{margin-top:40px;padding-top:28px;border-top:1px solid var(--c-line);font-size:17px;line-height:1.7}
+.cp .guide h2{font-size:clamp(22px,2.6vw,28px);font-weight:900;margin:36px 0 12px;line-height:1.25}
+.cp .guide h2:first-child{margin-top:0}
+.cp .guide h3{font-size:18px;font-weight:700;margin:0 0 6px}
+.cp .guide p{margin:0 0 12px}
+.cp .models{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.cp .model{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius);padding:18px 20px}
+.cp .model p{margin:0;font-size:16px}
+.cp .tag{font-size:13px;font-weight:500;color:var(--c-mute);border:1px solid var(--c-line);border-radius:999px;padding:1px 9px;margin-inline-start:6px;vertical-align:2px}
+.cp .metrics{margin:0;padding-inline-start:22px}
+.cp .metrics li{margin-bottom:8px}
+.cp .faq h3{margin-top:20px}
+@media print{.cp .guide{display:none}}
 @media print{
   :root{color-scheme:light}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
