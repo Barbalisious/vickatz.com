@@ -1,0 +1,233 @@
+// Custody / parenting-time planner, shared by /custody/ (Hebrew) and /en/custody/ (English).
+// The page's <html lang/dir> picks the string table; the markup lives in each page.
+(()=>{
+const LANG=document.documentElement.lang==='en'?'en':'he', RTL=document.documentElement.dir==='rtl';
+const DAY=864e5;
+const flip=w=>w==='a'?'b':'a';
+
+const I18N={
+he:{
+  key:'custody-planner-v3', locale:'he-IL', wd:['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'], weekend:[5,6], ws:0,
+  n1:'הורה א׳', n2:'הורה ב׳', sample:'חודש לדוגמה (4 שבועות)', at:'אצל ', handoff:', יום מעבר',
+  dd:n=>n===1?'יום אחד':n===2?'יומיים':n+' ימים',
+  pre:{
+    '223':['2-2-3 · מעבר כל 2–3 ימים','הרבה מעברים ורצפים קצרים. מתאים בדרך כלל לילדים צעירים, שקשה להם להיות זמן ארוך בלי לראות הורה.'],
+    '2255':['2-2-5-5 · ימים קבועים באמצע השבוע, סופ״ש ארוך לסירוגין','שני הימים הראשונים בשבוע אצל הורה אחד, שני הבאים אצל השני, ורצף של 5 ימים שכולל סופ״ש לסירוגין.'],
+    '3443':['3-4-4-3 · חצי שבוע אצל כל הורה','רצפים של 3 ו-4 ימים. פחות מעברים, וכל הורה מקבל רצף ארוך אחד בשבוע.'],
+    '2354':['2-3-5-4 · סופ״ש לסירוגין עם רצפים ארוכים','מחזור של שבועיים עם רצפים של 2, 3, 5 ו-4 ימים. 4 מעברים בכל מחזור, וכל סופ״ש שני אצל כל הורה. זה לא שם מקובל, אלא וריאציה.'],
+    'week':['שבוע-שבוע · מעבר אחד בשבוע','מעבר אחד בשבוע. מעט מעברים, אבל שבוע שלם בלי לראות כל הורה.'],
+    'blank':['לוח ריק · צביעה ידנית','כל הימים אצל הורה א׳. נקודת התחלה לצביעה ידנית.']
+  },
+  copied:'הקישור הועתק. מי שיפתח אותו יראה את אותה תוכנית.', copiedShort:'הקישור הועתק.', copyFail:'לא הצלחתי להעתיק. אפשר להעתיק מסרגל הכתובת.',
+  opened:'נפתחה תוכנית ששותפה בקישור', badLink:'הקישור לא תקין, נטען הלוח האחרון',
+  icsDone:'קובץ היומן ירד. אפשר לייבא אותו ל-Google Calendar או לאאוטלוק.', pngDone:'התמונה ירדה.',
+  title:'זמני שהות', legend:(n,c,w)=>n+'  ·  '+c+' ימים, '+w+' ימי סופ״ש', pngHand:'יום מעבר: הפס בצבע ההורה שמסר', url:'vickatz.com/custody'
+},
+en:{
+  key:'custody-planner-en-v1', locale:'en-US', wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], weekend:[6,0], ws:1,
+  n1:'Parent A', n2:'Parent B', sample:'Sample month (4 weeks)', at:'With ', handoff:', handoff day',
+  dd:n=>n===1?'1 day':n+' days',
+  pre:{
+    '223':['2-2-3 · handoff every 2–3 days','Frequent handoffs and short stretches. Often suggested for young children, who find long stretches away from a parent hard.'],
+    '2255':['2-2-5-5 · fixed weekdays, long alternating weekend','The first two days of the week with one parent, the next two with the other, then a 5-day stretch that includes alternating weekends.'],
+    '3443':['3-4-4-3 · half a week with each parent','Stretches of 3 and 4 days. Fewer handoffs, and each parent gets one longer stretch a week.'],
+    '2354':['2-3-5-4 · alternating weekends, longer stretches','A two-week cycle with stretches of 2, 3, 5 and 4 days. 4 handoffs per cycle, and every other weekend with each parent. Not a standard name, but a variation.'],
+    'week':['Week on, week off · one handoff a week','One handoff a week. Few transitions, but a full week without seeing each parent.'],
+    'blank':['Blank calendar · paint by hand','Every day starts with Parent A. A starting point for painting by hand.']
+  },
+  copied:'Link copied. Anyone who opens it will see the same plan.', copiedShort:'Link copied.', copyFail:"Couldn't copy. You can copy it from the address bar.",
+  opened:'Opened a plan shared by link', badLink:"That link isn't valid, so your last calendar was loaded",
+  icsDone:'Calendar file downloaded. You can import it into Google Calendar or Outlook.', pngDone:'Image downloaded.',
+  title:'Parenting time', legend:(n,c,w)=>n+'  ·  '+c+' days, '+w+' weekend days', pngHand:'Handoff day: the strip shows the parent handing over', url:'vickatz.com/en/custody'
+}};
+const T=I18N[LANG];
+
+// patterns: d = day of the week counted from the chosen first day (0..6), w = week of the two-week cycle (0/1)
+const PRE={
+  '223':d=>(d,w)=>{const o=['a','a','b','b','a','a','a'][d];return w?flip(o):o},
+  '2255':()=>(d,w)=>d<=1?'a':d<=3?'b':(w?'b':'a'),
+  '3443':()=>(d,w)=>d<(w?4:3)?'a':'b',
+  '2354':()=>(d,w)=>[['a','a','b','b','b','a','a'],['a','a','a','b','b','b','b']][w][d],
+  'week':()=>(d,w)=>w?'b':'a',
+  'blank':()=>()=>'a'
+};
+const PAT=Object.fromEntries(Object.entries(PRE).map(([k,f])=>[k,f()]));
+
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const now=new Date(), TODAY=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const off=(t,ws)=>(new Date(t).getUTCDay()-ws+7)%7;
+const DEF={n1:T.n1,n2:T.n2,ws:T.ws,start:iso(TODAY-off(TODAY,T.ws)*DAY),preset:'2354',swap:false,edits:{},y:now.getFullYear(),m:now.getMonth(),cycle:false};
+let st=Object.assign({},DEF);
+try{const raw=localStorage.getItem(T.key);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+if(st.ws!==0&&st.ws!==1)st.ws=T.ws;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const name=w=>(w==='a'?st.n1:st.n2).trim()||(w==='a'?DEF.n1:DEF.n2);
+const anchor=()=>{const s=parse(st.start);return s-off(s,st.ws)*DAY};
+const track=p=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'custody-'+LANG+'-'+p,title:p,event:true})}catch(e){}};
+const isWeekend=t=>T.weekend.includes(new Date(t).getUTCDay());
+const wdOrder=()=>[0,1,2,3,4,5,6].map(i=>T.wd[(st.ws+i)%7]);
+let brush='t',hist=[],dragTo=null;
+
+function base(t){const n=Math.round((t-anchor())/DAY),w=((Math.floor(n/7)%2)+2)%2,d=((n%7)+7)%7;const o=PAT[st.preset](d,w);return st.swap?flip(o):o}
+function who(t){return st.edits[iso(t)]||base(t)}
+// in the sample month the 28-day cycle wraps: the day before day 1 is day 28
+function whoV(t){if(!st.cycle)return who(t);const a=anchor();return who(a+((((t-a)/DAY)%28+28)%28)*DAY)}
+function range(){if(st.cycle){const a=anchor();return [a,a+27*DAY]}return [Date.UTC(st.y,st.m,1),Date.UTC(st.y,st.m+1,0)]}
+function save(){try{localStorage.setItem(T.key,JSON.stringify(st))}catch(e){}}
+function push(){hist.push(JSON.stringify({edits:st.edits,swap:st.swap,preset:st.preset,ws:st.ws}));if(hist.length>60)hist.shift();$('undo').disabled=false}
+const title=()=>{const [f]=range();return st.cycle?T.sample:new Date(f).toLocaleDateString(T.locale,{month:'long',year:'numeric',timeZone:'UTC'})};
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+
+function render(){
+  const [first,last]=range(),start=first-off(first,st.ws)*DAY;
+  const cells=Math.ceil(((last-start)/DAY+1)/7)*7;
+  document.querySelectorAll('.nm-a').forEach(e=>e.textContent=name('a'));
+  document.querySelectorAll('.nm-b').forEach(e=>e.textContent=name('b'));
+  $('mtitle').textContent=title();$('ptitle').textContent=title();
+  $('preset').value=st.preset;$('desc').textContent=T.pre[st.preset][1];$('ws').value=st.ws;
+  $('v-cal').setAttribute('aria-pressed',!st.cycle);$('v-cyc').setAttribute('aria-pressed',st.cycle);
+  $('prev').disabled=$('next').disabled=st.cycle;
+  let h=wdOrder().map(x=>'<div class="wd" role="columnheader">'+x+'</div>').join('');
+  for(let i=0;i<cells;i++){
+    const t=start+i*DAY,w=whoV(t),k=iso(t),inM=st.cycle||new Date(t).getUTCMonth()===new Date(first).getUTCMonth();
+    const label=st.cycle?i+1:new Date(t).getUTCDate();
+    const hand=w!==whoV(t-DAY);
+    const aria=new Date(t).toLocaleDateString(T.locale,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', '+T.at+name(w)+(hand?T.handoff:'');
+    h+='<div class="day '+w+(inM?'':' out')+(st.edits[k]?' edited':'')+(hand?' hand p'+flip(w):'')+(t===TODAY&&!st.cycle?' today':'')+'" data-t="'+t+'" tabindex="0" role="gridcell" aria-label="'+esc(aria)+'"><span class="n">'+label+'</span><span class="who">'+esc(name(w))+'</span></div>';
+  }
+  $('grid').innerHTML=h;stats();save();
+}
+
+function calc(first,last){
+  const lo=first-14*DAY,hi=last+14*DAY;
+  const c={a:0,b:0},we={a:0,b:0},run={a:0,b:0},sh={a:99,b:99};let ho=0,cur=null,len=0,rs=0;
+  // runs measured with a two-week margin, so stretches crossing the edges count in full
+  const close=end=>{if(!cur||rs===lo||end>=hi||end<first||rs>last)return;run[cur]=Math.max(run[cur],len);sh[cur]=Math.min(sh[cur],len)};
+  for(let t=lo;t<=hi;t+=DAY){
+    const w=whoV(t);
+    if(w===cur)len++;else{close(t-DAY);cur=w;len=1;rs=t}
+    if(t>=first&&t<=last){c[w]++;if(isWeekend(t))we[w]++;if(w!==whoV(t-DAY))ho++}
+  }
+  close(hi);
+  return {c,we,run,sh,ho};
+}
+function stats(){
+  const [first,last]=range(),{c,we,run,sh,ho}=calc(first,last),tot=c.a+c.b;
+  $('sa').style.flex=c.a||.001;$('sb').style.flex=c.b||.001;
+  $('sa').textContent=c.a?Math.round(c.a/tot*100)+'%':'';$('sb').textContent=c.b?Math.round(c.b/tot*100)+'%':'';
+  $('ca').textContent=c.a;$('cb').textContent=c.b;$('wa').textContent=we.a;$('wb').textContent=we.b;
+  $('la').textContent=run.a?T.dd(run.a):'–';$('lb').textContent=run.b?T.dd(run.b):'–';
+  $('ta').textContent=sh.a<99?T.dd(sh.a):'–';$('tb').textContent=sh.b<99?T.dd(sh.b):'–';
+  $('ho').textContent=ho;
+}
+
+function paint(el,first){
+  const t=+el.dataset.t,k=iso(t),cur=who(t);
+  const target=brush==='t'?(first?flip(cur):dragTo):brush;
+  if(first)dragTo=target;
+  if(cur===target)return;
+  if(target===base(t))delete st.edits[k];else st.edits[k]=target;
+  render();
+}
+// mouse paints on press and drag; touch and pen paint on tap only, so scrolling never paints
+let down=false,lastEl=null,lastType='mouse';
+const g=$('grid');
+g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.day');if(!el||e.button)return;down=true;push();lastEl=el.dataset.t;paint(el,true)});
+g.addEventListener('pointerup',e=>{lastType=e.pointerType});
+g.addEventListener('click',e=>{if(lastType==='mouse'||e.detail===0)return;const el=e.target.closest('.day');if(!el)return;push();paint(el,true)});
+g.addEventListener('pointermove',e=>{if(!down)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.day');if(!el||el.dataset.t===lastEl)return;lastEl=el.dataset.t;paint(el,false)});
+addEventListener('pointerup',()=>{down=false;lastEl=null});
+g.addEventListener('keydown',e=>{const el=e.target.closest('.day');if(!el||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();const t=el.dataset.t;push();paint(el,true);g.querySelector('[data-t="'+t+'"]')?.focus()});
+
+// controls
+$('preset').innerHTML=Object.keys(PRE).map(k=>'<option value="'+k+'">'+T.pre[k][0]+'</option>').join('');
+$('ws').innerHTML=[0,1].map(i=>'<option value="'+i+'">'+new Date(Date.UTC(2026,0,4+i)).toLocaleDateString(T.locale,{weekday:'long',timeZone:'UTC'})+'</option>').join('');
+document.querySelectorAll('[data-brush]').forEach(b=>b.onclick=()=>{brush=b.dataset.brush;document.querySelectorAll('[data-brush]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('preset').onchange=e=>{push();st.preset=e.target.value;st.edits={};render();track('preset-'+st.preset)};
+$('prev').onclick=()=>{st.m--;if(st.m<0){st.m=11;st.y--}render()};
+$('next').onclick=()=>{st.m++;if(st.m>11){st.m=0;st.y++}render()};
+$('v-cal').onclick=()=>{st.cycle=false;render()};
+$('v-cyc').onclick=()=>{st.cycle=true;render();track('sample-month')};
+$('swap').onclick=()=>{push();st.swap=!st.swap;for(const k in st.edits)st.edits[k]=flip(st.edits[k]);render()};
+$('reset').onclick=()=>{push();st.edits={};render()};
+$('undo').onclick=()=>{const p=hist.pop();if(p)Object.assign(st,JSON.parse(p));$('undo').disabled=!hist.length;render()};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();$('undo').click()}});
+$('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;
+// same-name pairs (Mom · Mom) get a numbered suffix so the two parents stay distinguishable
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let [x,y]=b.dataset.q.split('|');if(x===y){x+=' 1';y+=' 2'}st.n1=$('n1').value=x;st.n2=$('n2').value=y;render()});
+if(st.n1===DEF.n1&&st.n2===DEF.n2)$('settings').open=true;
+$('n1').oninput=e=>{st.n1=e.target.value;render()};
+$('n2').oninput=e=>{st.n2=e.target.value;render()};
+$('start').onchange=e=>{if(!e.target.value)return;push();st.start=e.target.value;const s=new Date(parse(st.start));st.y=s.getUTCFullYear();st.m=s.getUTCMonth();render()};
+$('ws').onchange=e=>{push();st.ws=+e.target.value;render();track('ws-'+st.ws)};
+
+// share link: the whole plan lives in the #fragment, which browsers never send to a server
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+function shareURL(){return location.origin+location.pathname+'#p='+enc({a:st.n1,b:st.n2,s:st.start,k:st.ws,p:st.preset,w:st.swap?1:0,e:st.edits})}
+$('share').onclick=async()=>{
+  const url=shareURL();track('share');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:T.title,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast(T.copied)}
+  catch(e){const i=document.createElement('input');i.value=url;document.body.append(i);i.select();try{document.execCommand('copy');toast(T.copiedShort)}catch(_){toast(T.copyFail);history.replaceState(null,'',url)}i.remove()}
+};
+if(location.hash.startsWith('#p=')){
+  try{const o=dec(location.hash.slice(3));
+    if(o.p&&PRE[o.p]){st.n1=o.a??st.n1;st.n2=o.b??st.n2;st.start=o.s||st.start;st.ws=o.k===0||o.k===1?o.k:st.ws;st.preset=o.p;st.swap=!!o.w;st.edits=o.e&&typeof o.e==='object'?o.e:{};st.cycle=false;
+      $('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;setTimeout(()=>toast(T.opened),300);track('open-shared')}
+  }catch(e){setTimeout(()=>toast(T.badLink),300)}
+  history.replaceState(null,'',location.pathname+location.search);
+}
+
+// calendar export: one all-day event per stretch, 12 months from the visible period (never before the start date)
+$('ics').onclick=()=>{
+  const [first]=range(),from=Math.max(st.cycle?first:Date.UTC(st.y,st.m,1),parse(st.start)),to=Date.UTC(new Date(from).getUTCFullYear(),new Date(from).getUTCMonth()+12,1);
+  const f=t=>iso(t).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//vickatz.com//custody planner//'+LANG.toUpperCase(),'CALSCALE:GREGORIAN','X-WR-CALNAME:'+T.title];
+  let s=from,cur=who(from);
+  for(let t=from+DAY;t<=to;t+=DAY){const w=t<to?who(t):null;if(w!==cur){L.push('BEGIN:VEVENT','UID:'+f(s)+'-'+cur+'@vickatz.com','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+f(s),'DTEND;VALUE=DATE:'+f(t),'SUMMARY:'+T.at+name(cur).replace(/[,;\\]/g,' '),'TRANSP:TRANSPARENT','END:VEVENT');s=t;cur=w}}
+  L.push('END:VCALENDAR');
+  download(new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'}),'custody-plan.ics');
+  toast(T.icsDone);track('ics');
+};
+function download(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+// image export, drawn on a canvas in the site's light palette; mirrors for LTR
+$('png').onclick=async()=>{
+  try{await Promise.all(['900 40px Rubik','700 22px Rubik','500 16px Rubik'].map(f=>document.fonts.load(f)))}catch(e){}
+  const [first,last]=range(),start=first-off(first,st.ws)*DAY,rows=Math.ceil(((last-start)/DAY+1)/7);
+  const W=1200,P=48,G=8,cw=(W-2*P-6*G)/7,ch=cw*.82,top=150,H=top+rows*(ch+G)+150;
+  const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const x=cv.getContext('2d');x.scale(2,2);x.direction=RTL?'rtl':'ltr';
+  const C={a:'#9A3B22',b:'#3E6E9E',ink:'#2B1E14',mute:'#6B5A44'};
+  const S=RTL?'right':'left',E=RTL?'left':'right',sx=RTL?W-P:P,ex=RTL?P:W-P;
+  const colX=col=>RTL?W-P-(col+1)*cw-col*G:P+col*(cw+G);
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+  x.fillStyle='#FBF3E4';x.fillRect(0,0,W,H);
+  x.textAlign=S;x.fillStyle=C.ink;x.font='900 40px Rubik,sans-serif';x.fillText(title(),sx,P+36);
+  x.fillStyle=C.mute;x.font='500 18px Rubik,sans-serif';x.fillText(T.title,sx,P+66);
+  x.textAlign='center';x.font='500 16px Rubik,sans-serif';
+  wdOrder().forEach((d,i)=>x.fillText(d,colX(i)+cw/2,top-14));
+  for(let i=0;i<rows*7;i++){
+    const t=start+i*DAY,w=whoV(t),col=i%7,row=Math.floor(i/7),X=colX(col),Y=top+row*(ch+G);
+    const inM=st.cycle||new Date(t).getUTCMonth()===new Date(first).getUTCMonth();
+    x.globalAlpha=inM?1:.25;x.fillStyle=C[w];rr(X,Y,cw,ch,12);x.fill();
+    if(w!==whoV(t-DAY)){x.save();rr(X,Y,cw,ch,12);x.clip();x.fillStyle=C[flip(w)];x.fillRect(RTL?X+cw-18:X,Y,18,ch);x.restore()}
+    const tx=RTL?X+cw-26:X+26;
+    x.fillStyle='#fff';x.textAlign=S;x.font='700 24px Rubik,sans-serif';x.fillText(st.cycle?i+1:new Date(t).getUTCDate(),tx,Y+32);
+    x.font='500 15px Rubik,sans-serif';let nm=name(w);while(x.measureText(nm).width>cw-36&&nm.length>1)nm=nm.slice(0,-1);x.fillText(nm,tx,Y+ch-14);
+    x.globalAlpha=1;
+  }
+  const {c,we}=calc(first,last);let lx=sx,ly=top+rows*(ch+G)+40;x.textAlign=S;
+  ['a','b'].forEach(w=>{const dx=RTL?-9:9;x.fillStyle=C[w];x.beginPath();x.arc(lx+dx,ly-6,9,0,7);x.fill();x.fillStyle=C.ink;x.font='700 18px Rubik,sans-serif';
+    const s=T.legend(name(w),c[w],we[w]),tx=lx+(RTL?-26:26);x.fillText(s,tx,ly);const step=x.measureText(s).width+96;lx+=RTL?-step:step});
+  x.fillStyle=C.mute;x.font='400 14px Rubik,sans-serif';x.fillText(T.pngHand,sx,ly+34);
+  x.textAlign=E;x.fillText(T.url,ex,H-30);
+  cv.toBlob(b=>{download(b,'custody-'+(st.cycle?'cycle':st.y+'-'+String(st.m+1).padStart(2,'0'))+'.png');toast(T.pngDone)},'image/png');track('png');
+};
+$('print').onclick=()=>{track('print');print()};
+
+render();
+})();

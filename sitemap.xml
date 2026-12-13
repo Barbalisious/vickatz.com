@@ -33,5 +33,12 @@
   </url>
   <url>
     <loc>https://vickatz.com/custody/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://vickatz.com/custody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vickatz.com/en/custody/"/>
+  </url>
+  <url>
+    <loc>https://vickatz.com/en/custody/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://vickatz.com/custody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vickatz.com/en/custody/"/>
   </url>
 </urlset>
