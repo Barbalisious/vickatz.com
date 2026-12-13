@@ -13,7 +13,7 @@ he:{
   pre:{
     '223':['2-2-3 · מעבר כל 2–3 ימים','הרבה מעברים ורצפים קצרים. מתאים בדרך כלל לילדים צעירים, שקשה להם להיות זמן ארוך בלי לראות הורה.'],
     '2255':['2-2-5-5 · ימים קבועים באמצע השבוע, סופ״ש ארוך לסירוגין','שני הימים הראשונים בשבוע אצל הורה אחד, שני הבאים אצל השני, ורצף של 5 ימים שכולל סופ״ש לסירוגין.'],
-    '3443':['3-4-4-3 · חצי שבוע אצל כל הורה','רצפים של 3 ו-4 ימים. פחות מעברים, וכל הורה מקבל רצף ארוך אחד בשבוע.'],
+    '3443':['3-4-4-3 · חצי שבוע אצל כל הורה','רצפים של 3 ו-4 ימים ופחות מעברים. כדאי לדעת: במודל הזה כל הסופ״שים נופלים אצל אותו הורה. כדי לקבל סופ״ש לסירוגין, כדאי לבחור 2-2-5-5, 2-3-5-4 או שבוע-שבוע.'],
     '2354':['2-3-5-4 · סופ״ש לסירוגין עם רצפים ארוכים','מחזור של שבועיים עם רצפים של 2, 3, 5 ו-4 ימים. 4 מעברים בכל מחזור, וכל סופ״ש שני אצל כל הורה. זה לא שם מקובל, אלא וריאציה.'],
     'week':['שבוע-שבוע · מעבר אחד בשבוע','מעבר אחד בשבוע. מעט מעברים, אבל שבוע שלם בלי לראות כל הורה.'],
     'blank':['לוח ריק · צביעה ידנית','כל הימים אצל הורה א׳. נקודת התחלה לצביעה ידנית.']
@@ -30,7 +30,7 @@ en:{
   pre:{
     '223':['2-2-3 · handoff every 2–3 days','Frequent handoffs and short stretches. Often suggested for young children, who find long stretches away from a parent hard.'],
     '2255':['2-2-5-5 · fixed weekdays, long alternating weekend','The first two days of the week with one parent, the next two with the other, then a 5-day stretch that includes alternating weekends.'],
-    '3443':['3-4-4-3 · half a week with each parent','Stretches of 3 and 4 days. Fewer handoffs, and each parent gets one longer stretch a week.'],
+    '3443':['3-4-4-3 · half a week with each parent','Stretches of 3 and 4 days and fewer handoffs. Note: in this pattern every weekend falls with the same parent. For alternating weekends, try 2-2-5-5, 2-3-5-4 or week on, week off.'],
     '2354':['2-3-5-4 · alternating weekends, longer stretches','A two-week cycle with stretches of 2, 3, 5 and 4 days. 4 handoffs per cycle, and every other weekend with each parent. Not a standard name, but a variation.'],
     'week':['Week on, week off · one handoff a week','One handoff a week. Few transitions, but a full week without seeing each parent.'],
     'blank':['Blank calendar · paint by hand','Every day starts with Parent A. A starting point for painting by hand.']
