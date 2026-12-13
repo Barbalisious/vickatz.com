@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>מתכנן זמני שהות | ויקי כץ</title>
+<title>מתכנן זמני שהות – הורות משותפת | ויקי כץ</title>
 <meta name="description" content="כלי חינמי לתכנון זמני שהות בין שני בתים: בחירת מודל, צביעת ימים בלחיצה, מדדים בזמן אמת, שיתוף בקישור וייצוא ליומן. התוכנית נשמרת רק בדפדפן.">
 <link rel="canonical" href="https://vickatz.com/custody/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://vickatz.com/custody/">
-<meta property="og:title" content="מתכנן זמני שהות">
+<meta property="og:title" content="מתכנן זמני שהות – הורות משותפת">
 <meta property="og:description" content="תכנון חלוקת ימים בין שני בתים: מודלים מוכנים, צביעה בלחיצה, מדדים, שיתוף וייצוא ליומן. חינם, בלי הרשמה.">
 <meta name="theme-color" content="#d4523a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +61,11 @@ details.set summary::before{content:"⚙";font-size:15px}
 .month h2{margin:0;font-size:24px;font-weight:700}
 .month .nav{display:flex;gap:6px}
 .month .nav .arrow{width:44px;padding:0;font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;user-select:none;touch-action:none}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.h1b{color:var(--mute);font-weight:700}
+.field{display:grid;gap:4px}
+.field>span{font-size:13px;font-weight:500}
+.bar{align-items:flex-end}
 .wd{font-size:13px;color:var(--mute);text-align:center;padding-bottom:4px;font-weight:500}
 .day{position:relative;aspect-ratio:1/0.9;border-radius:10px;padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s;overflow:hidden}
 .day:active{transform:scale(.96)}
@@ -70,12 +74,16 @@ details.set summary::before{content:"⚙";font-size:15px}
 .day.a{background:var(--a);color:var(--on)}.day.b{background:var(--b);color:var(--on)}
 .day.out{opacity:.28}
 .day.edited::after{content:"";position:absolute;top:7px;inset-inline-end:7px;width:7px;height:7px;border-radius:50%;background:var(--on);opacity:.9}
-.day.hand::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--ink)}
+.day{--sw:12px}.day.hand{padding-inline-start:calc(var(--sw) + 6px)}
+.day.hand::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--sw);background:var(--pc)}
+@media(max-width:600px){.day{--sw:7px}.day.hand{padding-inline-start:calc(var(--sw) + 3px)}}
+.day.pa{--pc:var(--a)}.day.pb{--pc:var(--b)}
+.day .n,.day .who{position:relative}
 .day.today{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:600px){.day{padding:4px 5px;border-radius:8px}.day .who{display:none}.grid{gap:3px}}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:12px}
 .legend span{display:flex;align-items:center;gap:6px}
-.notch{width:14px;height:14px;border-radius:3px;background:var(--panel);border:1px solid var(--line);box-shadow:inset -4px 0 0 var(--ink)}
+.notch{width:18px;height:14px;border-radius:3px;background:var(--a);box-shadow:inset -6px 0 0 var(--b)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;align-self:start}
 @media(min-width:900px){.panel{position:sticky;top:16px}}
 .panel h3{margin:0 0 12px;font-size:17px;font-weight:700}
@@ -110,7 +118,7 @@ footer a{color:var(--ink);font-weight:500}
 </head>
 <body>
 <main class="band">
-  <h1>מתכנן זמני שהות</h1>
+  <h1>מתכנן זמני שהות – <span class="h1b">הורות משותפת</span></h1>
   <p class="sub">כלי חינמי לתכנון חלוקת הימים בין שני בתים. אפשר לבחור מודל מוכן, לצבוע ימים בלחיצה או בגרירה, ולראות את המדדים מתעדכנים בזמן אמת. התוכנית נשמרת רק בדפדפן הזה ולא נשלחת לשום שרת.</p>
 
   <details class="set" id="settings">
@@ -138,14 +146,18 @@ footer a{color:var(--ink);font-weight:500}
           <button data-brush="a" aria-pressed="false"><span class="dot da"></span><span class="nm-a"></span></button>
           <button data-brush="b" aria-pressed="false"><span class="dot db"></span><span class="nm-b"></span></button>
         </div>
-        <label for="preset" class="sr">מודל</label>
-        <select id="preset"></select>
+        <label class="field" for="preset"><span>בחירת מודל חלוקת זמנים</span>
+          <select id="preset"></select></label>
+        <div class="field"><span>תצוגה</span>
+          <div class="seg" role="group" aria-label="תצוגה">
+            <button id="v-cal" aria-pressed="true">לוח שנה</button>
+            <button id="v-cyc" aria-pressed="false">חודש לדוגמה</button>
+          </div></div>
       </div>
 
       <div class="month">
         <h2 id="mtitle"></h2>
         <div class="nav">
-          <button class="btn" id="cycle" aria-pressed="false"></button>
           <button class="btn arrow" id="prev" aria-label="החודש הקודם">›</button>
           <button class="btn arrow" id="next" aria-label="החודש הבא">‹</button>
         </div>
@@ -154,7 +166,7 @@ footer a{color:var(--ink);font-weight:500}
       <div class="legend">
         <span><span class="dot da"></span><span class="nm-a"></span></span>
         <span><span class="dot db"></span><span class="nm-b"></span></span>
-        <span><span class="notch"></span>יום מעבר</span>
+        <span><span class="notch"></span>יום מעבר (הפס בצבע ההורה שמסר)</span>
         <span class="ed"><span class="dot" style="background:var(--mute);width:8px;height:8px"></span>שונה ידנית</span>
       </div>
     </section>
@@ -168,13 +180,12 @@ footer a{color:var(--ink);font-weight:500}
         <span>ימי סופ״ש</span><span class="r" id="wa"></span><span class="r" id="wb"></span>
         <span>הרצף הארוך</span><span class="r" id="la"></span><span class="r" id="lb"></span>
         <span>הרצף הקצר</span><span class="r" id="ta"></span><span class="r" id="tb"></span>
-        <span>הפרידה הארוכה</span><span class="r" id="pa"></span><span class="r" id="pb"></span>
       </div>
       <div class="rows" style="grid-template-columns:auto max-content;margin-top:6px">
         <span>מעברים בתקופה</span><span class="r" id="ho"></span>
       </div>
       <p class="desc" id="desc"></p>
-      <p class="note">סופ״ש = שישי ושבת. "הפרידה הארוכה" היא מספר הימים הרצופים הגדול ביותר בלי לראות את אותו הורה.</p>
+      <p class="note">סופ״ש = שישי ושבת. ב"חודש לדוגמה" המחזור מתגלגל: היום שלפני יום 1 הוא יום 28.</p>
 
       <p class="group-t">עריכה</p>
       <div class="tools">
@@ -207,17 +218,17 @@ const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const flip=w=>w==='a'?'b':'a';
 // patterns: d = weekday (0=Sunday), w = week of the two-week cycle (0/1)
 const PRE={
-  '2354':{l:'2-3-5-4 · סופ״ש לסירוגין עם רצפים ארוכים',d:'מחזור של שבועיים עם רצפים של 2, 3, 5 ו-4 ימים. 4 מעברים בכל מחזור, וכל סופ״ש שני אצל כל הורה.',
-    f:(d,w)=>[['a','a','b','b','b','a','a'],['a','a','a','b','b','b','b']][w][d]},
-  '2255':{l:'2-2-5-5',d:'ימים קבועים באמצע השבוע (א׳–ב׳ וג׳–ד׳) ורצף של 5 ימים שכולל סופ״ש לסירוגין.',
-    f:(d,w)=>d<=1?'a':d<=3?'b':(w?'b':'a')},
-  '3443':{l:'3-4-4-3',d:'רצפים של 3 ו-4 ימים. פחות מעברים, וכל הורה מקבל רצף ארוך אחד בשבוע.',
-    f:(d,w)=>d<(w?4:3)?'a':'b'},
-  '223':{l:'2-2-3',d:'הרבה מעברים ורצפים קצרים. מתאים בדרך כלל לילדים צעירים, שקשה להם להיות זמן ארוך בלי לראות הורה.',
+  '223':{l:'2-2-3 · מעבר כל 2–3 ימים',d:'הרבה מעברים ורצפים קצרים. מתאים בדרך כלל לילדים צעירים, שקשה להם להיות זמן ארוך בלי לראות הורה.',
     f:(d,w)=>{const o=['a','a','b','b','a','a','a'][d];return w?flip(o):o}},
-  'week':{l:'שבוע-שבוע',d:'מעבר אחד בשבוע. מעט מעברים, אבל שבוע שלם בלי לראות כל הורה.',
+  '2255':{l:'2-2-5-5 · ימים קבועים באמצע השבוע, סופ״ש ארוך לסירוגין',d:'ימים קבועים באמצע השבוע (א׳–ב׳ וג׳–ד׳) ורצף של 5 ימים שכולל סופ״ש לסירוגין.',
+    f:(d,w)=>d<=1?'a':d<=3?'b':(w?'b':'a')},
+  '3443':{l:'3-4-4-3 · חצי שבוע אצל כל הורה',d:'רצפים של 3 ו-4 ימים. פחות מעברים, וכל הורה מקבל רצף ארוך אחד בשבוע.',
+    f:(d,w)=>d<(w?4:3)?'a':'b'},
+  '2354':{l:'2-3-5-4 · סופ״ש לסירוגין עם רצפים ארוכים',d:'מחזור של שבועיים עם רצפים של 2, 3, 5 ו-4 ימים. 4 מעברים בכל מחזור, וכל סופ״ש שני אצל כל הורה. זה לא שם מקובל, אלא וריאציה.',
+    f:(d,w)=>[['a','a','b','b','b','a','a'],['a','a','a','b','b','b','b']][w][d]},
+  'week':{l:'שבוע-שבוע · מעבר אחד בשבוע',d:'מעבר אחד בשבוע. מעט מעברים, אבל שבוע שלם בלי לראות כל הורה.',
     f:(d,w)=>w?'b':'a'},
-  'blank':{l:'לוח ריק',d:'כל הימים אצל הורה א׳. נקודת התחלה לצביעה ידנית.',
+  'blank':{l:'לוח ריק · צביעה ידנית',d:'כל הימים אצל הורה א׳. נקודת התחלה לצביעה ידנית.',
     f:()=>'a'}
 };
 const iso=t=>new Date(t).toISOString().slice(0,10);
@@ -236,11 +247,12 @@ let brush='t',hist=[],dragTo=null;
 
 function base(t){const n=Math.round((t-anchor())/DAY),w=((Math.floor(n/7)%2)+2)%2,d=((n%7)+7)%7;const o=PRE[st.preset].f(d,w);return st.swap?flip(o):o}
 function who(t){return st.edits[iso(t)]||base(t)}
+function whoV(t){if(!st.cycle)return who(t);const a=anchor();return who(a+((((t-a)/DAY)%28+28)%28)*DAY)}
 function range(){if(st.cycle){const a=anchor();return [a,a+27*DAY]}return [Date.UTC(st.y,st.m,1),Date.UTC(st.y,st.m+1,0)]}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function push(){hist.push(JSON.stringify({edits:st.edits,swap:st.swap,preset:st.preset}));if(hist.length>60)hist.shift();$('undo').disabled=false}
 const dd=n=>n===1?'יום אחד':n===2?'יומיים':n+' ימים';
-const title=()=>{const [f]=range();return st.cycle?'מחזור לדוגמה (4 שבועות)':new Date(f).toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'})};
+const title=()=>{const [f]=range();return st.cycle?'חודש לדוגמה (4 שבועות)':new Date(f).toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'})};
 
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
 
@@ -249,18 +261,17 @@ function render(){
   const cells=Math.ceil(((last-start)/DAY+1)/7)*7;
   document.querySelectorAll('.nm-a').forEach(e=>e.textContent=name('a'));
   document.querySelectorAll('.nm-b').forEach(e=>e.textContent=name('b'));
-  $('preset').options[[...$('preset').options].findIndex(o=>o.value==='blank')].textContent='לוח ריק (הכול אצל '+name('a')+')';
   $('mtitle').textContent=title();$('ptitle').textContent=title();
   $('preset').value=st.preset;$('desc').textContent=PRE[st.preset].d;
-  $('cycle').setAttribute('aria-pressed',st.cycle);$('cycle').textContent=st.cycle?'חזרה ללוח החודשי':'תצוגת מחזור';
+  $('v-cal').setAttribute('aria-pressed',!st.cycle);$('v-cyc').setAttribute('aria-pressed',st.cycle);
   $('prev').disabled=$('next').disabled=st.cycle;
   let h=WD.map(x=>'<div class="wd" role="columnheader">'+x+'</div>').join('');
   for(let i=0;i<cells;i++){
     const t=start+i*DAY,w=who(t),k=iso(t),inM=st.cycle||new Date(t).getUTCMonth()===new Date(first).getUTCMonth();
     const label=st.cycle?i+1:new Date(t).getUTCDate();
-    const hand=w!==who(t-DAY);
+    const hand=w!==whoV(t-DAY);
     const aria=new Date(t).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', אצל '+name(w)+(hand?', יום מעבר':'');
-    h+='<div class="day '+w+(inM?'':' out')+(st.edits[k]?' edited':'')+(hand?' hand':'')+(t===TODAY&&!st.cycle?' today':'')+'" data-t="'+t+'" tabindex="0" role="gridcell" aria-label="'+esc(aria)+'"><span class="n">'+label+'</span><span class="who">'+esc(name(w))+'</span></div>';
+    h+='<div class="day '+w+(inM?'':' out')+(st.edits[k]?' edited':'')+(hand?' hand p'+flip(w):'')+(t===TODAY&&!st.cycle?' today':'')+'" data-t="'+t+'" tabindex="0" role="gridcell" aria-label="'+esc(aria)+'"><span class="n">'+label+'</span><span class="who">'+esc(name(w))+'</span></div>';
   }
   $('grid').innerHTML=h;stats();save();
 }
@@ -271,9 +282,9 @@ function calc(first,last){
   // runs measured with a two-week margin, so stretches crossing the edges count in full
   const close=end=>{if(!cur||rs===lo||end>=hi||end<first||rs>last)return;run[cur]=Math.max(run[cur],len);sh[cur]=Math.min(sh[cur],len)};
   for(let t=lo;t<=hi;t+=DAY){
-    const w=who(t);
+    const w=whoV(t);
     if(w===cur)len++;else{close(t-DAY);cur=w;len=1;rs=t}
-    if(t>=first&&t<=last){c[w]++;if(new Date(t).getUTCDay()>=5)we[w]++;if(t>first&&w!==who(t-DAY))ho++}
+    if(t>=first&&t<=last){c[w]++;if(new Date(t).getUTCDay()>=5)we[w]++;if(w!==whoV(t-DAY))ho++}
   }
   close(hi);
   return {c,we,run,sh,ho};
@@ -285,7 +296,6 @@ function stats(){
   $('ca').textContent=c.a;$('cb').textContent=c.b;$('wa').textContent=we.a;$('wb').textContent=we.b;
   $('la').textContent=run.a?dd(run.a):'–';$('lb').textContent=run.b?dd(run.b):'–';
   $('ta').textContent=sh.a<99?dd(sh.a):'–';$('tb').textContent=sh.b<99?dd(sh.b):'–';
-  $('pa').textContent=run.b?dd(run.b):'–';$('pb').textContent=run.a?dd(run.a):'–';
   $('ho').textContent=ho;
 }
 
@@ -299,7 +309,9 @@ function paint(el,first){
 }
 let down=false,lastEl=null;
 const g=$('grid');
-g.addEventListener('pointerdown',e=>{const el=e.target.closest('.day');if(!el)return;down=true;push();lastEl=el.dataset.t;paint(el,true)});
+g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.day');if(!el||e.button)return;down=true;push();lastEl=el.dataset.t;paint(el,true)});
+let lastType='mouse';g.addEventListener('pointerup',e=>{lastType=e.pointerType});
+g.addEventListener('click',e=>{if(lastType==='mouse'||e.detail===0)return;const el=e.target.closest('.day');if(!el)return;push();paint(el,true)});
 g.addEventListener('pointermove',e=>{if(!down)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.day');if(!el||el.dataset.t===lastEl)return;lastEl=el.dataset.t;paint(el,false)});
 addEventListener('pointerup',()=>{down=false;lastEl=null});
 g.addEventListener('keydown',e=>{const el=e.target.closest('.day');if(!el||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();const t=el.dataset.t;push();paint(el,true);g.querySelector('[data-t="'+t+'"]')?.focus()});
@@ -310,7 +322,8 @@ document.querySelectorAll('[data-brush]').forEach(b=>b.onclick=()=>{brush=b.data
 $('preset').onchange=e=>{push();st.preset=e.target.value;st.edits={};render();track('preset-'+st.preset)};
 $('prev').onclick=()=>{st.m--;if(st.m<0){st.m=11;st.y--}render()};
 $('next').onclick=()=>{st.m++;if(st.m>11){st.m=0;st.y++}render()};
-$('cycle').onclick=()=>{st.cycle=!st.cycle;render()};
+$('v-cal').onclick=()=>{st.cycle=false;render()};
+$('v-cyc').onclick=()=>{st.cycle=true;render();track('sample-month')};
 $('swap').onclick=()=>{push();st.swap=!st.swap;for(const k in st.edits)st.edits[k]=flip(st.edits[k]);render()};
 $('reset').onclick=()=>{push();st.edits={};render()};
 $('undo').onclick=()=>{const p=hist.pop();if(p)Object.assign(st,JSON.parse(p));$('undo').disabled=!hist.length;render()};
@@ -368,18 +381,18 @@ $('png').onclick=async()=>{
   x.textAlign='center';x.font='500 16px Rubik,sans-serif';
   WD.forEach((d,i)=>x.fillText(d,W-P-i*(cw+G)-cw/2,top-14));
   for(let i=0;i<rows*7;i++){
-    const t=start+i*DAY,w=who(t),col=i%7,row=Math.floor(i/7),X=W-P-(col+1)*cw-col*G,Y=top+row*(ch+G);
+    const t=start+i*DAY,w=whoV(t),col=i%7,row=Math.floor(i/7),X=W-P-(col+1)*cw-col*G,Y=top+row*(ch+G);
     const inM=st.cycle||new Date(t).getUTCMonth()===new Date(first).getUTCMonth();
     x.globalAlpha=inM?1:.25;x.fillStyle=C[w];rr(X,Y,cw,ch,12);x.fill();
-    if(w!==who(t-DAY)){x.save();rr(X,Y,cw,ch,12);x.clip();x.fillStyle=C.ink;x.fillRect(X+cw-5,Y,5,ch);x.restore()}
-    x.fillStyle='#fff';x.textAlign='right';x.font='700 24px Rubik,sans-serif';x.fillText(st.cycle?i+1:new Date(t).getUTCDate(),X+cw-14,Y+32);
-    x.font='500 15px Rubik,sans-serif';let nm=name(w);while(x.measureText(nm).width>cw-24&&nm.length>1)nm=nm.slice(0,-1);x.fillText(nm,X+cw-14,Y+ch-14);
+    if(w!==whoV(t-DAY)){x.save();rr(X,Y,cw,ch,12);x.clip();x.fillStyle=C[flip(w)];x.fillRect(X+cw-18,Y,18,ch);x.restore()}
+    x.fillStyle='#fff';x.textAlign='right';x.font='700 24px Rubik,sans-serif';x.fillText(st.cycle?i+1:new Date(t).getUTCDate(),X+cw-26,Y+32);
+    x.font='500 15px Rubik,sans-serif';let nm=name(w);while(x.measureText(nm).width>cw-36&&nm.length>1)nm=nm.slice(0,-1);x.fillText(nm,X+cw-26,Y+ch-14);
     x.globalAlpha=1;
   }
   const {c,we}=calc(first,last);let lx=W-P,ly=top+rows*(ch+G)+40;x.textAlign='right';
   ['a','b'].forEach(w=>{x.fillStyle=C[w];x.beginPath();x.arc(lx-9,ly-6,9,0,7);x.fill();x.fillStyle=C.ink;x.font='700 18px Rubik,sans-serif';
     const s=name(w)+'  ·  '+c[w]+' ימים, '+we[w]+' ימי סופ״ש';x.fillText(s,lx-26,ly);lx-=x.measureText(s).width+70});
-  x.fillStyle=C.mute;x.font='400 14px Rubik,sans-serif';x.fillText('פס כהה = יום מעבר',W-P,ly+34);
+  x.fillStyle=C.mute;x.font='400 14px Rubik,sans-serif';x.fillText('יום מעבר: הפס בצבע ההורה שמסר',W-P,ly+34);
   x.textAlign='left';x.fillText('vickatz.com/custody',P,H-30);
   cv.toBlob(b=>{download(b,'custody-'+(st.cycle?'cycle':st.y+'-'+String(st.m+1).padStart(2,'0'))+'.png');toast('התמונה ירדה.')},'image/png');track('png');
 };
