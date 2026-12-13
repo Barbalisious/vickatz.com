@@ -111,3 +111,28 @@ header.site-header{position:relative;top:auto;margin-top:18px}
   .cp{padding:0}
   body{background:#fff}
 }
+/* v5 layout (Hebrew page first): model card on top, calendar, results, names, settings, share */
+.cp .card{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius);padding:16px}
+.cp .pick{margin-bottom:16px;border:2px solid var(--accent-dark)}
+.cp .pick-l{display:block;font-size:14px;font-weight:500;color:var(--c-mute);margin-bottom:6px}
+.cp .pick select{width:100%;font-size:17px;font-weight:700}
+.cp .pick .desc{border-top:0;padding-top:0;margin-top:10px}
+.cp .cal .bar{align-items:center;margin-bottom:10px}
+.cp .tap-hint{font-size:13px;color:var(--c-mute)}
+.cp .tools.edit{margin-top:14px;padding-top:12px;border-top:1px solid var(--c-line)}
+.cp .tools.two{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+.cp .side{display:grid;gap:16px;align-content:start}
+.cp .side .panel{position:static}
+.cp .side .group-t{margin:0}
+.cp .names .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cp .names label{display:grid;gap:4px;font-size:13px;color:var(--c-mute)}
+.cp .names input{width:100%}
+.cp .names .quick{margin-top:10px}
+.cp .names details.set{border:0;margin:12px 0 0;background:transparent}
+.cp .names details.set summary{padding:6px 0;font-size:14px;color:var(--c-mute)}
+.cp .names .fields{padding:6px 0 0}
+.cp .credit{display:block}
+.cp .credit p{margin:0 0 4px}
+.cp .credit strong{color:var(--c-ink)}
+@media(max-width:600px){.cp .card{padding:12px}.cp .pick select{font-size:15px}.cp .names .chip{font-size:13px;padding:5px 9px;min-height:34px}.cp .names .quick{gap:5px}.cp .cal.card{padding:10px}.cp .tools .cbtn{font-size:14px;padding:8px 10px}}
+@media print{.cp .pick,.cp .names,.cp .tools.edit,.cp .tap-hint,.cp .seg{display:none!important}.cp .card{border:0;padding:0}.cp .credit p:not(:first-child){display:none}}

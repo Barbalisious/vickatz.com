@@ -158,7 +158,6 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
 $('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;
 // same-name pairs (Mom · Mom) get a numbered suffix so the two parents stay distinguishable
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let [x,y]=b.dataset.q.split('|');if(x===y){x+=' 1';y+=' 2'}st.n1=$('n1').value=x;st.n2=$('n2').value=y;render()});
-if(st.n1===DEF.n1&&st.n2===DEF.n2)$('settings').open=true;
 $('n1').oninput=e=>{st.n1=e.target.value;render()};
 $('n2').oninput=e=>{st.n2=e.target.value;render()};
 $('start').onchange=e=>{if(!e.target.value)return;push();st.start=e.target.value;const s=new Date(parse(st.start));st.y=s.getUTCFullYear();st.m=s.getUTCMonth();render()};
