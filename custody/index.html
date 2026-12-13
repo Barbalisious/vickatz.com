@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css?v=19">
-<link rel="stylesheet" href="planner.css?v=6">
+<link rel="stylesheet" href="planner.css?v=7">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script data-goatcounter="https://vickatz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="planner.js?v=7" defer></script>
@@ -94,7 +94,7 @@
      "name": "אצלנו השבוע מתחיל ביום שני. זה אפשרי?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "כן. בהגדרות אפשר לבחור את היום הראשון בשבוע, והמודלים נבנים לפיו."
+      "text": "כן. בלחיצה על "התאמה אישית", מתחת לתוצאות, אפשר לבחור את היום הראשון בשבוע, והמודלים מתעדכנים לפיו."
      }
     },
     {
@@ -170,7 +170,7 @@
 
       <section class="card names">
         <details class="set" id="settings">
-          <summary>התאמה אישית: שמות ההורים, תחילת המחזור ועוד</summary>
+          <summary><span>התאמה אישית: שמות ההורים, תחילת המחזור ועוד</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="pair">
             <label>שם הורה א׳<input id="n1" maxlength="16" autocomplete="off" placeholder="הורה א׳"></label>
             <label>שם הורה ב׳<input id="n2" maxlength="16" autocomplete="off" placeholder="הורה ב׳"></label>
@@ -223,19 +223,31 @@
     </ul>
 
     <h2>שאלות נפוצות</h2>
-    <div class="faq">
-      <h3>האם הכלי חינמי? צריך להירשם?</h3>
-      <p>הכלי חינמי לגמרי, ואין צורך בהרשמה.</p>
-      <h3>איפה נשמרת התוכנית, ומי רואה אותה?</h3>
-      <p>התוכנית נשמרת רק בדפדפן שבו עובדים. היא לא נשלחת לשום שרת, ואף אחד אחר לא רואה אותה אלא אם משתפים אותה.</p>
-      <h3>איך משתפים את התוכנית עם ההורה השני?</h3>
-      <p>הכפתור "שיתוף בקישור" יוצר קישור שמכיל את כל התוכנית. מי שפותח את הקישור רואה בדיוק את אותו לוח, ויכול להמשיך לערוך אותו אצלו.</p>
-      <h3>אפשר להכניס את התוכנית ליומן בטלפון?</h3>
-      <p>כן. הכפתור "ייצוא ליומן" מוריד קובץ שאפשר לייבא ל-Google Calendar, לאאוטלוק או ליומן של אייפון. הקובץ מכסה 12 חודשים.</p>
-      <h3>אצלנו השבוע מתחיל ביום שני. זה אפשרי?</h3>
-      <p>כן. בהגדרות אפשר לבחור את היום הראשון בשבוע, והמודלים נבנים לפיו.</p>
-      <h3>האם הכלי מחליף הסכם או ייעוץ משפטי?</h3>
-      <p>לא. הכלי עוזר לתכנן ולראות את החלוקה, אבל הוא לא מחליף הסכם הורות, גישור או ייעוץ משפטי.</p>
+    <div class="faq faq-list">
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">האם הכלי חינמי? צריך להירשם?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>הכלי חינמי לגמרי, ואין צורך בהרשמה.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">איפה נשמרת התוכנית, ומי רואה אותה?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>התוכנית נשמרת רק בדפדפן שבו עובדים. היא לא נשלחת לשום שרת, ואף אחד אחר לא רואה אותה אלא אם משתפים אותה.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">איך משתפים את התוכנית עם ההורה השני?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>הכפתור "שיתוף בקישור" יוצר קישור שמכיל את כל התוכנית. מי שפותח את הקישור רואה בדיוק את אותו לוח, ויכול להמשיך לערוך אותו אצלו.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">אפשר להכניס את התוכנית ליומן בטלפון?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>כן. הכפתור "ייצוא ליומן" מוריד קובץ שאפשר לייבא ל-Google Calendar, לאאוטלוק או ליומן של אייפון. הקובץ מכסה 12 חודשים.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">אצלנו השבוע מתחיל ביום שני. זה אפשרי?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>כן. בלחיצה על "התאמה אישית", מתחת לתוצאות, אפשר לבחור את היום הראשון בשבוע, והמודלים מתעדכנים לפיו.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">האם הכלי מחליף הסכם או ייעוץ משפטי?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>לא. הכלי עוזר לתכנן ולראות את החלוקה, אבל הוא לא מחליף הסכם הורות, גישור או ייעוץ משפטי.</p></div>
+      </details>
     </div>
   </div>
 

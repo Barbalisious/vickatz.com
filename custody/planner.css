@@ -143,3 +143,11 @@ header.site-header{position:relative;top:auto;margin-top:18px}
 .cp .names details.set summary{padding:0;font-size:15px;color:var(--c-ink)}
 .cp .names details[open] summary{margin-bottom:12px}
 .cp .names .fields{padding:12px 0 0}
+.cp .names details.set summary{display:flex;align-items:center;gap:8px}
+.cp .names details.set summary>span{flex:1}
+.cp .names .chev{width:20px;height:20px;flex:none;color:var(--c-ink);transition:transform .2s}
+.cp .names details[open] .chev{transform:rotate(180deg)}
+.cp .guide .faq-list{margin-top:8px}
+.cp .guide .faq-question{font-size:17px;padding:14px 18px}
+.cp .guide .faq-answer{padding:0 18px 14px}
+.cp .guide .faq-answer p{margin:0}
