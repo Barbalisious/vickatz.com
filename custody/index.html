@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css?v=19">
-<link rel="stylesheet" href="planner.css?v=5">
+<link rel="stylesheet" href="planner.css?v=6">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script data-goatcounter="https://vickatz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="planner.js?v=6" defer></script>
+<script src="planner.js?v=7" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -113,8 +113,8 @@
 </head>
 <body>
 <main class="cp">
-  <h1>מתכנן זמני שהות – <span class="h1b">הורות משותפת</span></h1>
-  <p class="sub">סימולטור חינמי לתכנון חלוקת הימים בין שני בתים. בלי הרשמה, ושום דבר לא נשמר על שרת.</p>
+  <h1>סימולטור הורות משותפת</h1>
+  <p class="sub">כלי חינמי לתכנון זמני השהות בין שני הבתים. בלי הרשמה, והמידע נשאר רק בדפדפן שלך.</p>
 
   <section class="card pick">
     <label class="pick-l" for="preset">בחירת מודל חלוקת זמנים</label>
@@ -159,29 +159,28 @@
         <div class="rows">
           <span class="h"></span><span class="h r nm-a"></span><span class="h r nm-b"></span>
           <span>ימים</span><span class="r" id="ca"></span><span class="r" id="cb"></span>
-          <span>ימי סופ״ש</span><span class="r" id="wa"></span><span class="r" id="wb"></span>
+          <span>ימי סופ״ש (שישי ושבת)</span><span class="r" id="wa"></span><span class="r" id="wb"></span>
           <span>הרצף הארוך</span><span class="r" id="la"></span><span class="r" id="lb"></span>
           <span>הרצף הקצר</span><span class="r" id="ta"></span><span class="r" id="tb"></span>
         </div>
         <div class="rows" style="grid-template-columns:auto max-content;margin-top:6px">
           <span>מעברים בתקופה</span><span class="r" id="ho"></span>
         </div>
-        <p class="note">סופ״ש = שישי ושבת. ב"חודש לדוגמה" המחזור מתגלגל: היום שלפני יום 1 הוא יום 28.</p>
       </section>
 
       <section class="card names">
-        <div class="pair">
-          <label>שם הורה א׳<input id="n1" maxlength="16" autocomplete="off" placeholder="הורה א׳"></label>
-          <label>שם הורה ב׳<input id="n2" maxlength="16" autocomplete="off" placeholder="הורה ב׳"></label>
-        </div>
-        <div class="quick" role="group" aria-label="מילוי מהיר של שמות">
-          <span>מילוי מהיר:</span>
-          <button class="chip" data-q="אמא|אבא">אמא · אבא</button>
-          <button class="chip" data-q="אמא|אמא">אמא · אמא</button>
-          <button class="chip" data-q="אבא|אבא">אבא · אבא</button>
-        </div>
         <details class="set" id="settings">
-          <summary>הגדרות נוספות</summary>
+          <summary>התאמה אישית: שמות ההורים, תחילת המחזור ועוד</summary>
+          <div class="pair">
+            <label>שם הורה א׳<input id="n1" maxlength="16" autocomplete="off" placeholder="הורה א׳"></label>
+            <label>שם הורה ב׳<input id="n2" maxlength="16" autocomplete="off" placeholder="הורה ב׳"></label>
+          </div>
+          <div class="quick" role="group" aria-label="מילוי מהיר של שמות">
+            <span>מילוי מהיר:</span>
+            <button class="chip" data-q="אמא|אבא">אמא · אבא</button>
+            <button class="chip" data-q="אמא|אמא">אמא · אמא</button>
+            <button class="chip" data-q="אבא|אבא">אבא · אבא</button>
+          </div>
           <div class="fields">
             <label>השבוע הראשון במחזור<input id="start" type="date"></label>
             <label>היום הראשון בשבוע<select id="ws"></select></label>

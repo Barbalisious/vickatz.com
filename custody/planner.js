@@ -21,6 +21,7 @@ he:{
   copied:'הקישור הועתק. מי שיפתח אותו יראה את אותה תוכנית.', copiedShort:'הקישור הועתק.', copyFail:'לא הצלחתי להעתיק. אפשר להעתיק מסרגל הכתובת.',
   opened:'נפתחה תוכנית ששותפה בקישור', badLink:'הקישור לא תקין, נטען הלוח האחרון',
   icsDone:'קובץ היומן ירד. אפשר לייבא אותו ל-Google Calendar או לאאוטלוק.', pngDone:'התמונה ירדה.',
+  crit:{'3443':'כל הסופ״שים נופלים אצל אותו הורה.'},
   title:'זמני שהות', legend:(n,c,w)=>n+'  ·  '+c+' ימים, '+w+' ימי סופ״ש', pngHand:'יום מעבר: הפס בצבע ההורה שמסר', url:'vickatz.com/custody'
 },
 en:{
@@ -87,9 +88,9 @@ function render(){
   document.querySelectorAll('.nm-a').forEach(e=>e.textContent=name('a'));
   document.querySelectorAll('.nm-b').forEach(e=>e.textContent=name('b'));
   $('mtitle').textContent=title();$('ptitle').textContent=title();
-  $('preset').value=st.preset;$('desc').innerHTML=esc(T.pre[st.preset][1]).replace(/(^|[^\w-])(\d(?:-\d)+)(?![\w-])/g,'$1<span class="mn" dir="ltr">$2</span>');$('ws').value=st.ws;
+  $('preset').value=st.preset;$('desc').innerHTML=esc(T.crit?(T.crit[st.preset]||''):T.pre[st.preset][1]).replace(/(^|[^\w-])(\d(?:-\d)+)(?![\w-])/g,'$1<span class="mn" dir="ltr">$2</span>');$('ws').value=st.ws;
   $('v-cal').setAttribute('aria-pressed',!st.cycle);$('v-cyc').setAttribute('aria-pressed',st.cycle);
-  $('prev').disabled=$('next').disabled=st.cycle;
+  $('prev').disabled=$('next').disabled=st.cycle;document.querySelector('.month .nav').hidden=st.cycle;
   let h=wdOrder().map(x=>'<div class="wd" role="columnheader">'+x+'</div>').join('');
   for(let i=0;i<cells;i++){
     const t=start+i*DAY,w=whoV(t),k=iso(t),inM=st.cycle||new Date(t).getUTCMonth()===new Date(first).getUTCMonth();

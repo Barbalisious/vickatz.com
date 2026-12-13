@@ -136,3 +136,10 @@ header.site-header{position:relative;top:auto;margin-top:18px}
 .cp .credit strong{color:var(--c-ink)}
 @media(max-width:600px){.cp .card{padding:12px}.cp .pick select{font-size:15px}.cp .names .chip{font-size:13px;padding:5px 9px;min-height:34px}.cp .names .quick{gap:5px}.cp .cal.card{padding:10px}.cp .tools .cbtn{font-size:14px;padding:8px 10px}}
 @media print{.cp .pick,.cp .names,.cp .tools.edit,.cp .tap-hint,.cp .seg{display:none!important}.cp .card{border:0;padding:0}.cp .credit p:not(:first-child){display:none}}
+.cp .month .nav[hidden]{display:none}
+.cp .pick .desc:empty{display:none}
+.cp .pick .desc{font-weight:500;color:var(--accent-text)}
+.cp .names details.set{margin:0}
+.cp .names details.set summary{padding:0;font-size:15px;color:var(--c-ink)}
+.cp .names details[open] summary{margin-bottom:12px}
+.cp .names .fields{padding:12px 0 0}
