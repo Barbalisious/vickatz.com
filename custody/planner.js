@@ -57,7 +57,7 @@ const iso=t=>new Date(t).toISOString().slice(0,10);
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 const now=new Date(), TODAY=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
 const off=(t,ws)=>(new Date(t).getUTCDay()-ws+7)%7;
-const DEF={n1:T.n1,n2:T.n2,ws:T.ws,start:iso(TODAY-off(TODAY,T.ws)*DAY),preset:'2354',swap:false,edits:{},y:now.getFullYear(),m:now.getMonth(),cycle:false};
+const DEF={n1:T.n1,n2:T.n2,ws:T.ws,start:iso(TODAY-off(TODAY,T.ws)*DAY),preset:'2354',swap:false,edits:{},y:now.getFullYear(),m:now.getMonth(),cycle:true}; // first visit opens on the sample month
 let st=Object.assign({},DEF);
 try{const raw=localStorage.getItem(T.key);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
 if(st.ws!==0&&st.ws!==1)st.ws=T.ws;
