@@ -283,7 +283,7 @@ section {
 
 section:first-of-type { border-top: none; }
 
-section h2 {
+section h1, section h2 {
   font-weight: 900;
   font-size: var(--fs-h2);
   margin: 0 0 20px;
