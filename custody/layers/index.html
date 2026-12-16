@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מתכנן זמני שהות – כמה ילדים</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF3E4,#1E1712);--panel:light-dark(#fff,#2B2018);--field:light-dark(#fff,#261C15);--ink:light-dark(#2B1E14,#F3E4C6);--mute:light-dark(#6B5A44,#B8A688);--line:light-dark(#E6D6BC,#45362A);--acc:light-dark(#B5541C,#F0A860);--all:light-dark(#F6DFAE,#5A4220);--none:light-dark(#EFE6D6,#2A221B);--k0:light-dark(#9A3B22,#C45A3B);--k1:light-dark(#3E6E9E,#5B8DC0);--k2:light-dark(#A86C12,#D69A35);--k3:light-dark(#76468A,#A57AB8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+button,select,input{font:500 16px Rubik,system-ui,sans-serif;color:var(--ink)}
+:focus-visible{outline:2px solid var(--k1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.top h1{font-weight:900;font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px}
+.top p{margin:0;color:var(--mute);max-width:62ch}
+.badge{display:inline-block;font-size:13px;font-weight:500;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 10px;vertical-align:8px;margin-inline-start:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--panel)}
+.seg a,.seg span{padding:9px 14px;border-radius:9px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:500}
+.seg span{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top">
+  <div>
+    <h1>מתכנן זמני שהות <span style="white-space:nowrap">– כמה ילדים</span><span class="badge">אב-טיפוס</span></h1>
+    <p>כמה סידורי שהות בלוח אחד: בכל יום רואים אילו ילדים בבית, מתי כולם יחד ומתי אין ילדים בכלל.</p>
+  </div>
+  <nav class="seg" aria-label="מצב">
+    <a href="/custody/">ילד אחד</a>
+    <span aria-current="page">כמה ילדים</span>
+  </nav>
+</header>
+
+<style>
+.layout{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) 300px}}
+.month{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.month h2{margin:0;font-size:26px;font-weight:700}
+.nav{display:flex;gap:6px}
+.btn{background:var(--field);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--mute)}.btn:disabled{opacity:.4;cursor:default}
+.arrow{width:44px;padding:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{font-size:13px;color:var(--mute);text-align:center;font-weight:500;padding-bottom:2px}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.views button{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.views i{width:12px;height:6px;border-radius:2px;background:var(--kc)}
+.views .lbl{font-size:13px;color:var(--mute);align-self:center;margin-inline-start:10px}
+.editing{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:10px;padding:8px 8px 8px 14px;padding-inline-start:14px;margin-bottom:10px;background:var(--panel);border:2px solid var(--kc)}
+.editing[hidden]{display:none}
+.editing p{margin:0;font-size:15px}
+.day{border-radius:10px;padding:7px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:var(--panel);border:1px solid var(--line);font:inherit;color:inherit;text-align:start;position:relative}
+button.day{cursor:pointer}
+.day .n{font-weight:700;font-size:17px;line-height:1}
+.day.out{opacity:.3}
+.day.today{outline:2px solid var(--ink);outline-offset:2px}
+.bars{display:grid;gap:3px}
+.bar{height:7px;border-radius:3px;background:var(--line)}
+.bar.in{background:var(--kc)}
+.solo .bar{height:22px;border-radius:5px}
+.day.ed::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:6px;height:6px;border-radius:50%;background:var(--mute)}
+@media(max-width:600px){.grid{gap:3px}.day{padding:4px;min-height:68px;border-radius:8px}.bar{height:5px}.bars{gap:2px}.solo .bar{height:16px}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:18px;height:7px;border-radius:2px}
+.edit-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+</style>
+<div class="layout">
+<main>
+  <div class="month">
+    <h2 id="mtitle"></h2>
+    <div class="nav">
+      <button class="btn arrow" id="prev" aria-label="החודש הקודם">›</button>
+      <button class="btn" id="today">היום</button>
+      <button class="btn arrow" id="next" aria-label="החודש הבא">‹</button>
+    </div>
+  </div>
+  <div class="views" id="views" role="group" aria-label="תצוגה"></div>
+  <div class="editing" id="editing" hidden><p id="edtxt"></p><button class="btn" id="back">חזרה ללוח המשותף</button></div>
+  <div class="grid" id="grid" role="grid" aria-label="לוח חודשי"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--mute)"></i>פס צבוע: הילדים של הסידור בבית</span>
+    <span><i class="sw" style="background:var(--line)"></i>פס אפור: בבית השני</span>
+  </div>
+  <p class="legend" style="margin-top:6px" id="hint"></p>
+  <div class="edit-bar">
+    <button class="btn" id="undo" disabled>ביטול פעולה</button>
+    <button class="btn" id="reset">ניקוי שינויים ידניים</button>
+  </div>
+</main>
+
+<style>
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start}
+@media(min-width:960px){.panel{position:sticky;top:16px}}
+.panel h3{margin:0 0 12px;font-size:17px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.big button{border-radius:10px;padding:10px 8px;text-align:center;border:1px solid var(--line);background:var(--field);cursor:pointer}
+.big button[aria-pressed=true],.kbtn[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.kbtns{display:grid;gap:6px}
+.kbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px}
+.kbtn b{font-weight:500;font-variant-numeric:tabular-nums}
+.ftip{font-size:13px;color:var(--mute);margin:0 0 8px}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.fbar[hidden]{display:none}
+.day.dim{opacity:.22}
+.big b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.big small{font-size:13px;color:var(--mute)}
+.rows{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 12px;font-size:15px;margin:0}
+.rows dt{color:var(--mute)}.rows dd{margin:0;font-weight:500;text-align:end;font-variant-numeric:tabular-nums}
+.sep{border-top:1px solid var(--line);margin:12px 0;grid-column:1/-1}
+.kd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kc);margin-inline-end:6px}
+</style>
+<aside class="panel" aria-live="polite">
+  <h3 id="ptitle">החודש במספרים</h3>
+  <div class="big">
+    <button data-m="all"><b id="s-all"></b><small>כולם בבית</small></button>
+    <button data-m="some"><b id="s-some"></b><small>חלק מהילדים</small></button>
+    <button data-m="none"><b id="s-none"></b><small>בלי ילדים</small></button>
+  </div>
+  <dl class="rows">
+    <dt>הרצף הארוך ביותר שכולם יחד</dt><dd id="s-runall"></dd>
+    <dt>הרצף הארוך ביותר בלי ילדים</dt><dd id="s-runnone"></dd>
+    <dt>ימי סופ״ש שכולם בבית</dt><dd id="s-weall"></dd>
+    <dt>ימי סופ״ש בלי ילדים</dt><dd id="s-wenone"></dd>
+    <dt>ימים עם מעבר</dt><dd id="s-ho"></dd>
+    <dt>ימים עם יותר ממעבר אחד</dt><dd id="s-ho2"></dd>
+    <div class="sep"></div>
+  </dl>
+  <p class="ftip">לחיצה על מספר או על ילד מדגישה את הימים בלוח. אפשר לבחור כמה ילדים יחד.</p>
+  <div class="kbtns" id="s-kids"></div>
+  <div class="fbar" id="fbar" hidden><span id="fcount"></span><button class="btn" id="fclear">ניקוי הסינון</button></div>
+</aside>
+</div>
+
+<style>
+.kids{margin-top:36px}
+.kids-h{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.kids h2{margin:0;font-size:24px;font-weight:900}
+.note{font-size:13px;color:var(--mute);margin:0 0 14px}
+.klist{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.kcard{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--kc);border-radius:14px;padding:14px;display:grid;gap:10px}
+.kcard label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.kcard input,.kcard select,.field select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.krow{display:flex;gap:8px;align-items:flex-end}
+.krow label{flex:1}
+.rm{color:var(--mute)}
+.pdesc{font-size:13px;color:var(--mute);margin:0}
+.add{border:2px dashed var(--line);border-radius:14px;background:transparent;min-height:120px;cursor:pointer;font-weight:700;color:var(--acc)}
+.add:disabled{opacity:.45;cursor:default}
+.field{display:grid;gap:4px;font-size:13px;color:var(--mute);min-width:170px}
+.mn{unicode-bidi:isolate;white-space:nowrap}
+</style>
+<section class="kids">
+  <div class="kids-h">
+    <h2>הסידורים בבית</h2>
+    <label class="field">היום הראשון בשבוע<select id="ws"><option value="0">יום ראשון</option><option value="1">יום שני</option></select></label>
+  </div>
+  <p class="note">דוגמה: שני סידורים שונים. סידור יכול לכלול ילד אחד או כמה ילדים שעוברים יחד. אפשר לשנות הכול ולהוסיף עד 4 סידורים. הנתונים נשמרים רק בדפדפן הזה.</p>
+  <div class="klist" id="klist"></div>
+</section>
+
+</div>
+
+<script>
+{
+const DAY=864e5,MAX=4,KEY='custody-multi-proto-v1';
+const flip=w=>w==='a'?'b':'a';
+const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],WEEKEND=[5,6];
+const PRE={
+  '223':['2-2-3 · מעבר כל 2–3 ימים','הרבה מעברים ורצפים קצרים.',(d,w)=>{const o=['a','a','b','b','a','a','a'][d];return w?flip(o):o}],
+  '2255':['2-2-5-5 · ימים קבועים, סופ״ש ארוך לסירוגין','יומיים פה, יומיים שם, ורצף של 5 ימים לסירוגין.',(d,w)=>d<=1?'a':d<=3?'b':(w?'b':'a')],
+  '3443':['3-4-4-3 · חצי שבוע בכל בית','רצפים של 3 ו-4 ימים.',(d,w)=>d<(w?4:3)?'a':'b'],
+  '2354':['2-3-5-4 · סופ״ש לסירוגין, רצפים ארוכים','מחזור של שבועיים, 4 מעברים בכל מחזור.',(d,w)=>[['a','a','b','b','b','a','a'],['a','a','a','b','b','b','b']][w][d]],
+  'week':['שבוע-שבוע','מעבר אחד בשבוע.',(d,w)=>w?'b':'a'],
+  'eow':['סופ״ש לסירוגין בבית שלנו','בכל השבוע בבית השני, וכל סופ״ש שני אצלנו.',(d,w)=>!w&&d>=5?'a':'b'],
+  'home':['תמיד אצלנו','הילד גר בבית הזה כל הזמן.',()=>'a']
+};
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const now=new Date(),TODAY=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const off=(t,ws)=>(new Date(t).getUTCDay()-ws+7)%7;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wkStart=iso(TODAY-off(TODAY,0)*DAY);
+const DEF={ws:0,view:-1,y:now.getFullYear(),m:now.getMonth(),kids:[
+  {c:0,name:'עמית',start:wkStart,preset:'2354',swap:false,edits:{}},
+  {c:1,name:'שחר',start:wkStart,preset:'week',swap:false,edits:{}}
+]};
+let st=JSON.parse(JSON.stringify(DEF));
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(Array.isArray(o.kids)&&o.kids.length)st=Object.assign(st,o)}}catch(e){}
+let hist=[],fm=null,fk=[];
+const active=()=>!!fm||fk.length>0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const push=()=>{hist.push(JSON.stringify(st.kids));if(hist.length>60)hist.shift();$('undo').disabled=false};
+const kname=(k,i)=>k.name.trim()||('סידור '+(i+1));
+const init=(k,i)=>(k.name.trim()[0]||String(i+1));
+
+function base(k,t){const s=parse(k.start),a=s-off(s,st.ws)*DAY,n=Math.round((t-a)/DAY),w=((Math.floor(n/7)%2)+2)%2,d=((n%7)+7)%7;const o=(PRE[k.preset]||PRE.week)[2](d,w);return k.swap?flip(o):o}
+const who=(k,t)=>k.edits[iso(t)]||base(k,t);
+const home=t=>st.kids.map(k=>who(k,t)==='a');
+const kind=t=>{const h=home(t),n=h.filter(Boolean).length;return n===h.length?'all':n===0?'none':'some'};
+const match=t=>fm?kind(t)===fm:fk.every(j=>st.kids[j]&&who(st.kids[j],t)==='a');
+const isWE=t=>WEEKEND.includes(new Date(t).getUTCDay());
+const dd=n=>n===0?'–':n===1?'יום אחד':n===2?'יומיים':n+' ימים';
+
+function renderCal(){
+  const first=Date.UTC(st.y,st.m,1),last=Date.UTC(st.y,st.m+1,0),start=first-off(first,st.ws)*DAY,cells=Math.ceil(((last-start)/DAY+1)/7)*7;
+  const t0=new Date(first).toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'});
+  $('mtitle').textContent=t0;$('ptitle').textContent=t0+' במספרים';
+  if(st.view>=st.kids.length)st.view=-1;
+  const solo=st.view>=0;
+  $('views').innerHTML='<button data-v="-1" aria-pressed="'+!solo+'">הבית שלנו</button><span class="lbl">עריכת סידור:</span>'+st.kids.map((c,j)=>'<button data-v="'+j+'" aria-pressed="'+(st.view===j)+'" style="--kc:var(--k'+c.c+')"><i></i>'+esc(kname(c,j))+'</button>').join('');
+  $('hint').textContent=solo?'':'כדי לשנות ימים, בחרו סידור תחת "עריכת סידור".';
+  $('editing').hidden=!solo;
+  if(solo){const c=st.kids[st.view];$('editing').style.setProperty('--kc','var(--k'+c.c+')');$('edtxt').textContent='עורכים את הסידור של '+kname(c,st.view)+' · לחיצה על יום מעבירה אותו לבית השני או חזרה'}
+  $('grid').classList.toggle('solo',solo);
+  const shown=solo?[st.view]:st.kids.map((_,j)=>j);
+  let h=[0,1,2,3,4,5,6].map(i=>'<div class="wd" role="columnheader">'+WD[(st.ws+i)%7]+'</div>').join('');
+  for(let i=0;i<cells;i++){
+    const t=start+i*DAY,k=iso(t),inM=new Date(t).getUTCMonth()===st.m;
+    const bars=shown.map(j=>{const c=st.kids[j];return '<span class="bar'+(who(c,t)==='a'?' in':'')+'" style="--kc:var(--k'+c.c+')"></span>'}).join('');
+    const inNames=shown.filter(j=>who(st.kids[j],t)==='a').map(j=>kname(st.kids[j],j));
+    const dl=new Date(t).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', '+(inNames.length?'בבית: '+inNames.join(', '):'אין ילדים בבית');
+    const cls='day'+(inM?'':' out')+(t===TODAY?' today':'')+(solo&&st.kids[st.view].edits[k]?' ed':'')+(active()&&!match(t)?' dim':'');
+    const inner='<span class="n">'+new Date(t).getUTCDate()+'</span><span class="bars">'+bars+'</span>';
+    h+=solo?'<button class="'+cls+'" role="gridcell" data-t="'+t+'" aria-label="'+esc(dl)+'">'+inner+'</button>':'<div class="'+cls+'" role="gridcell" aria-label="'+esc(dl)+'">'+inner+'</div>';
+  }
+  $('grid').innerHTML=h;stats(first,last);save();
+}
+
+function stats(first,last){
+  const cnt={all:0,some:0,none:0},we={all:0,none:0},kids=st.kids.map(()=>0);let ho=0,ho2=0;
+  const run={all:0,none:0};let cur=null,len=0,rs=0;
+  const close=end=>{if((cur==='all'||cur==='none')&&end>=first&&rs<=last)run[cur]=Math.max(run[cur],len)};
+  for(let t=first-14*DAY;t<=last+14*DAY;t+=DAY){
+    const kd=kind(t);
+    if(kd===cur)len++;else{close(t-DAY);cur=kd;len=1;rs=t}
+    if(t<first||t>last)continue;
+    cnt[kd]++;if(isWE(t)&&kd!=='some')we[kd]++;
+    let n=0;st.kids.forEach((k,j)=>{const w=who(k,t);if(w==='a')kids[j]++;if(w!==who(k,t-DAY))n++});
+    if(n)ho++;if(n>1)ho2++;
+  }
+  close(last+14*DAY);
+  $('s-all').textContent=cnt.all;$('s-some').textContent=cnt.some;$('s-none').textContent=cnt.none;
+  $('s-runall').textContent=dd(run.all);$('s-runnone').textContent=dd(run.none);
+  $('s-weall').textContent=we.all;$('s-wenone').textContent=we.none;$('s-ho').textContent=ho;$('s-ho2').textContent=ho2;
+  const tot=(last-first)/DAY+1;
+  $('s-kids').innerHTML=st.kids.map((k,j)=>'<button class="kbtn" data-fk="'+j+'" aria-pressed="'+fk.includes(j)+'"><span><i class="kd" style="--kc:var(--k'+k.c+')"></i>'+esc(kname(k,j))+' בבית</span><b>'+kids[j]+' מתוך '+tot+'</b></button>').join('');
+  document.querySelectorAll('.big [data-m]').forEach(b=>b.setAttribute('aria-pressed',fm===b.dataset.m));
+  let mc=0;for(let t=first;t<=last;t+=DAY)if(match(t))mc++;
+  $('fbar').hidden=!active();
+  if(active()){const lbl=fm?{all:'כולם בבית',some:'חלק מהילדים בבית',none:'אין ילדים בבית'}[fm]:fk.map(j=>kname(st.kids[j],j)).join(' + ')+' בבית';$('fcount').textContent=lbl+': '+mc+' ימים'}
+}
+
+function renderKids(){
+  const opts=Object.entries(PRE).map(([v,p])=>'<option value="'+v+'">'+esc(p[0])+'</option>').join('');
+  $('klist').innerHTML=st.kids.map((k,j)=>'<div class="kcard" style="--kc:var(--k'+k.c+')" data-j="'+j+'">'+
+    '<div class="krow"><label>שם הילד או הילדים<input data-f="name" maxlength="20" value="'+esc(k.name)+'"></label>'+(st.kids.length>1?'<button class="btn rm" data-rm="'+j+'" aria-label="הסרת '+esc(kname(k,j))+'">הסרה</button>':'')+'</div>'+
+    '<label>הסידור<select data-f="preset">'+opts+'</select></label>'+
+    '<p class="pdesc">'+esc(PRE[k.preset][1]).replace(/(\d(?:-\d)+)/g,'<span class="mn" dir="ltr">$1</span>')+'</p>'+
+    '<div class="krow"><label>תחילת הסידור<input type="date" data-f="start" value="'+k.start+'"></label>'+
+    '<label>השבוע הראשון<select data-f="swap"><option value="0">מתחיל אצלנו</option><option value="1">מתחיל בבית השני</option></select></label></div>'+
+    '</div>').join('')+'<button class="add" id="add"'+(st.kids.length>=MAX?' disabled':'')+'>'+(st.kids.length>=MAX?'אפשר עד 4 סידורים':'+ סידור חדש')+'</button>';
+  st.kids.forEach((k,j)=>{const c=$('klist').querySelector('[data-j="'+j+'"]');c.querySelector('[data-f=preset]').value=k.preset;c.querySelector('[data-f=swap]').value=k.swap?'1':'0'});
+}
+
+$('klist').addEventListener('input',e=>{const c=e.target.closest('.kcard');if(!c||e.target.dataset.f!=='name')return;st.kids[+c.dataset.j].name=e.target.value;renderCal()});
+$('klist').addEventListener('change',e=>{
+  const c=e.target.closest('.kcard'),f=e.target.dataset.f;if(!c||!f||f==='name')return;
+  const k=st.kids[+c.dataset.j];push();
+  if(f==='preset'){k.preset=e.target.value;k.edits={};renderKids()}
+  if(f==='start'&&e.target.value)k.start=e.target.value;
+  if(f==='swap'){k.swap=e.target.value==='1';k.edits={}}
+  renderCal();
+});
+$('klist').addEventListener('click',e=>{
+  if(e.target.id==='add'&&st.kids.length<MAX){push();const used=st.kids.map(k=>k.c),c=[0,1,2,3].find(x=>!used.includes(x));
+    st.kids.push({c,name:'',start:iso(Date.UTC(st.y,st.m,1)-off(Date.UTC(st.y,st.m,1),st.ws)*DAY),preset:'2255',swap:false,edits:{}});renderKids();renderCal();
+    $('klist').querySelectorAll('[data-f=name]')[st.kids.length-1]?.focus();return}
+  const rm=e.target.dataset.rm;if(rm!==undefined){push();st.kids.splice(+rm,1);fk=[];renderKids();renderCal()}
+});
+document.querySelector('.panel').addEventListener('click',e=>{
+  const m=e.target.closest('[data-m]'),k=e.target.closest('[data-fk]');
+  if(m){fm=fm===m.dataset.m?null:m.dataset.m;fk=[]}
+  else if(k){const j=+k.dataset.fk;fm=null;fk=fk.includes(j)?fk.filter(x=>x!==j):[...fk,j].sort()}
+  else if(e.target.id==='fclear'){fm=null;fk=[]}
+  else return;
+  renderCal();
+});
+$('back').onclick=()=>{st.view=-1;renderCal()};
+$('views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;st.view=+b.dataset.v;renderCal()});
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('button.day');if(!b||st.view<0)return;
+  const k=st.kids[st.view],t=+b.dataset.t,key=iso(t),tgt=flip(who(k,t));push();
+  if(tgt===base(k,t))delete k.edits[key];else k.edits[key]=tgt;
+  renderCal();$('grid').querySelector('button.day[data-t="'+t+'"]')?.focus();
+});
+$('prev').onclick=()=>{st.m--;if(st.m<0){st.m=11;st.y--}renderCal()};
+$('next').onclick=()=>{st.m++;if(st.m>11){st.m=0;st.y++}renderCal()};
+$('today').onclick=()=>{st.y=now.getFullYear();st.m=now.getMonth();renderCal()};
+$('undo').onclick=()=>{const p=hist.pop();if(p)st.kids=JSON.parse(p);$('undo').disabled=!hist.length;renderKids();renderCal()};
+$('reset').onclick=()=>{push();st.kids.forEach(k=>k.edits={});renderCal()};
+$('ws').value=st.ws;$('ws').onchange=e=>{push();st.ws=+e.target.value;renderCal()};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();$('undo').click()}});
+
+renderKids();renderCal();
+}
+</script>
+</body>
+</html>
