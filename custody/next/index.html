@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מתכנן זמני שהות חינמי – לוח הורות משותפת | 2-2-3, 2-2-5-5, שבוע-שבוע</title>
+<meta name="description" content="סימולטור חינמי לחלוקת זמני שהות בין שני בתים: בחירת מודל, צביעת ימים, מדדים בזמן אמת, שיתוף בקישור וייצוא ליומן. התוכנית נשמרת רק בדפדפן.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Vicki Katz">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="מתכנן זמני שהות – הורות משותפת">
+<meta property="og:description" content="סימולטור לחלוקת ימים בין שני בתים: מודלים מוכנים, צביעה בלחיצה, מדדים, שיתוף וייצוא ליומן. חינם, בלי הרשמה.">
+<meta property="og:image" content="https://vickatz.com/pics/og-custody-he.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vickatz.com/pics/og-custody-he.jpg">
+<meta name="theme-color" content="#FBF3E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=19">
+<link rel="stylesheet" href="planner.css?v=10">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<script src="../holidays.js?v=1" defer></script>
+<script src="planner.js?v=10" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "מתכנן זמני שהות",
+   "url": "https://vickatz.com/custody/",
+   "description": "סימולטור חינמי לחלוקת זמני שהות בין שני בתים: מודלים מוכנים, צביעת ימים, מדדים, שיתוף בקישור וייצוא ליומן.",
+   "inLanguage": "he",
+   "applicationCategory": "LifestyleApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "ILS"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Vicki Katz",
+    "url": "https://vickatz.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "האם הכלי חינמי? צריך להירשם?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "הכלי חינמי לגמרי, ואין צורך בהרשמה."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "איפה נשמרת התוכנית, ומי רואה אותה?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "התוכנית נשמרת רק בדפדפן שבו עובדים. היא לא נשלחת לשום שרת, ואף אחד אחר לא רואה אותה אלא אם משתפים אותה."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "איך משתפים את התוכנית עם ההורה השני?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "הכפתור \"שיתוף בקישור\" יוצר קישור שמכיל את כל התוכנית. מי שפותח את הקישור רואה בדיוק את אותו לוח, ויכול להמשיך לערוך אותו אצלו."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "אפשר להכניס את התוכנית ליומן בטלפון?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "כן. הכפתור \"ייצוא ליומן\" מוריד קובץ שאפשר לייבא ל-Google Calendar, לאאוטלוק או ליומן של אייפון. הקובץ מכסה 12 חודשים."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "אצלנו השבוע מתחיל ביום שני. זה אפשרי?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "כן. בלחיצה על "התאמה אישית", מתחת לתוצאות, אפשר לבחור את היום הראשון בשבוע, והמודלים מתעדכנים לפיו."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "האם הכלי מחליף הסכם או ייעוץ משפטי?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "לא. הכלי עוזר לתכנן ולראות את החלוקה, אבל הוא לא מחליף הסכם הורות, גישור או ייעוץ משפטי."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main class="cp">
+  <p style="background:#FBE7A1;color:#2B1E14;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px">גרסת בדיקה. הכלי הרגיל נמצא בכתובת <a href="../" style="color:inherit">vickatz.com/custody</a></p>
+  <h1>סימולטור הורות משותפת</h1>
+  <p class="sub">כלי חינמי לתכנון זמני השהות בין שני הבתים. בלי הרשמה, והמידע נשאר רק בדפדפן שלך.</p>
+  <nav class="mode" aria-label="סוג התכנון">
+    <span aria-current="page">סידור אחד</span>
+    <a href="../layers/">כמה סידורים <small>משפחה מעורבת</small></a>
+  </nav>
+
+  <section class="card pick">
+    <label class="pick-l" for="preset">בחירת מודל חלוקת זמנים</label>
+    <select id="preset"></select>
+    <p class="desc" id="desc"></p>
+  </section>
+
+  <div class="layout">
+    <div class="cal card">
+      <div class="month">
+        <h2 id="mtitle"></h2>
+        <div class="nav">
+          <button class="cbtn arrow" id="prev" aria-label="החודש הקודם">‹</button>
+          <button class="cbtn arrow" id="next" aria-label="החודש הבא">›</button>
+        </div>
+      </div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="תצוגה">
+          <button id="v-cyc" aria-pressed="false">חודש לדוגמה</button>
+          <button id="v-cal" aria-pressed="true">לוח שנה</button>
+        </div>
+
+      </div>
+      <div class="grid" id="grid" role="grid" aria-label="לוח חודשי"></div>
+      <div class="legend">
+        <span><span class="dot da"></span><span class="nm-a"></span></span>
+        <span><span class="dot db"></span><span class="nm-b"></span></span>
+        <span><span class="notch"></span>יום מעבר (הפס בצבע ההורה שמסר)</span>
+        <span class="ed"><span class="dot" style="background:var(--c-mute);width:8px;height:8px"></span>שונה בתאריך הזה</span>
+      </div>
+      <div class="hlist" id="hlist" hidden></div>
+      <div class="tools edit">
+        <button class="cbtn" id="reset">איפוס שינויים</button>
+        <button class="cbtn" id="undo" disabled>ביטול פעולה</button>
+        <button class="cbtn" id="swap">החלפה בין ההורים</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="card names">
+        <details class="set" id="settings">
+          <summary><span>התאמה אישית: שמות ההורים, חגים, תחילת המחזור ועוד</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="pair">
+            <label>שם הורה א׳<input id="n1" maxlength="16" autocomplete="off" placeholder="הורה א׳"></label>
+            <label>שם הורה ב׳<input id="n2" maxlength="16" autocomplete="off" placeholder="הורה ב׳"></label>
+          </div>
+          <div class="quick" role="group" aria-label="מילוי מהיר של שמות">
+            <span>מילוי מהיר:</span>
+            <button class="chip" data-q="אמא|אבא">אמא · אבא</button>
+            <button class="chip" data-q="אמא|אמא">אמא · אמא</button>
+            <button class="chip" data-q="אבא|אבא">אבא · אבא</button>
+          </div>
+          <div class="fields">
+            <label>השבוע הראשון במחזור<input id="start" type="date"></label>
+            <label>היום הראשון בשבוע<select id="ws"></select></label>
+            <p class="hint">התאריך שנבחר קובע איזה שבוע בלוח הוא השבוע הראשון במחזור, ולכן גם אצל מי כל סופ״ש. הייצוא ליומן מתחיל ממנו.</p>
+          </div>
+          <div class="holpick" role="group" aria-labelledby="holpick-t">
+            <p class="hp-t" id="holpick-t">חגים וחופשות בלוח</p>
+            <div class="hcks" id="holsel"></div>
+            <p class="hint">החגים מוצגים בלוח בלבד, ולא משנים את החלוקה. תאריכי החגים המוסלמיים משוערים, כי הם תלויים בראיית הירח. חופשות בית הספר לפי לוח משרד החינוך לבתי ספר יסודיים.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel card">
+        <h3 id="ptitle"></h3>
+        <div class="split"><div class="a" id="sa"></div><div class="b" id="sb"></div></div>
+        <div class="rows">
+          <span class="h"></span><span class="h r nm-a"></span><span class="h r nm-b"></span>
+          <span>ימים</span><span class="r" id="ca"></span><span class="r" id="cb"></span>
+          <span>ימי סופ״ש (שישי ושבת)</span><span class="r" id="wa"></span><span class="r" id="wb"></span>
+          <span>הרצף הארוך</span><span class="r" id="la"></span><span class="r" id="lb"></span>
+          <span>הרצף הקצר</span><span class="r" id="ta"></span><span class="r" id="tb"></span>
+        </div>
+        <div class="rows" style="grid-template-columns:auto max-content;margin-top:6px">
+          <span>מעברים בתקופה</span><span class="r" id="ho"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <p class="group-t">שיתוף וייצוא</p>
+        <div class="tools two">
+          <button class="cbtn" id="share">שיתוף בקישור</button>
+          <button class="cbtn" id="png">הורדה כתמונה</button>
+          <button class="cbtn" id="ics">ייצוא ליומן</button>
+          <button class="cbtn" id="print">הדפסה</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="guide">
+    <h2>איך בוחרים מודל לחלוקת זמני שהות?</h2>
+    <p>זמני שהות, או הסדרי שהות, הם הדרך שבה הורים שחיים בנפרד מחלקים ביניהם את הימים עם הילדים. פעם קראו לזה "הסדרי ראייה". כשהחלוקה שוויונית, כל הורה מקבל חצי מהזמן, ואפשר לחלק את החצי הזה בכמה דרכים. יש מודלים עם הרבה מעברים קצרים, ויש מודלים עם רצפים ארוכים ומעט מעברים. הכלי שלמעלה עובד כמו סימולטור או מחשבון זמני שהות: אפשר לנסות כל מודל על לוח אמיתי ולראות את ההבדלים במספרים.</p>
+
+    <h2>המודלים הנפוצים לחלוקה שוויונית</h2>
+    <div class="models">
+      <div class="model"><h3>2-2-3</h3><p>יומיים אצל הורה אחד, יומיים אצל השני, ושלושה ימים, כולל סופ"ש, שוב אצל הראשון. בשבוע שאחרי הסדר מתהפך. יש בו הרבה מעברים, כ-12 בחודש, והרצף הארוך ביותר הוא שלושה ימים. כל הורה מקבל סופ"ש אחד בכל שבועיים.</p></div>
+      <div class="model"><h3>2-2-5-5</h3><p>יש ימים קבועים באמצע השבוע: שני הימים הראשונים תמיד אצל הורה אחד, ושני הימים הבאים תמיד אצל השני. אחריהם בא רצף של חמישה ימים, שמתחלף בין ההורים כל שבוע ומכיל את הסופ"ש. יש בו 8 מעברים בחודש, והרצפים הם בין יומיים לחמישה ימים. הימים הקבועים נוחים לתכנון חוגים ושגרה.</p></div>
+      <div class="model"><h3>3-4-4-3</h3><p>שלושה ימים אצל הורה אחד וארבעה אצל השני, ובשבוע שאחרי להפך. יש בו 8 מעברים בחודש, והרצפים הם של שלושה וארבעה ימים. כדאי לדעת שבמודל הזה כל הסופ"שים נופלים אצל אותו הורה: המעבר הקבוע של תחילת השבוע תמיד "סוגר" את הסופ"ש אצל אותו צד. כשחשוב שכל הורה יקבל סופ"ש שלם פעם בשבועיים, <span class="mn" dir="ltr">2-2-5-5</span>, <span class="mn" dir="ltr">2-3-5-4</span> או שבוע-שבוע מתאימים יותר.</p></div>
+      <div class="model"><h3>שבוע-שבוע</h3><p>שבוע שלם אצל כל הורה, ומעבר אחד בשבוע. זה המודל עם הכי מעט מעברים, כ-4 בחודש. מצד שני, כל הורה לא רואה את הילדים שבוע שלם.</p></div>
+      <div class="model"><h3>2-3-5-4 <span class="tag">וריאציה</span></h3><p>מחזור של שבועיים עם רצפים של שניים, שלושה, חמישה וארבעה ימים. יש בו 8 מעברים בחודש, וכל הורה מקבל סופ"ש אחד בכל שבועיים. זה לא שם מקובל, אלא דוגמה לכך שאפשר לבנות מודל שמתאים בדיוק למשפחה.</p></div>
+    </div>
+
+    <h2>על מה כדאי להסתכל כשמשווים בין מודלים</h2>
+    <ul class="metrics">
+      <li><b>ימים:</b> כמה ימים בחודש הילדים אצל כל הורה. בחלוקה שוויונית המספרים קרובים, אבל בחודשים של 30 או 31 יום הם לא תמיד יוצאים זהים.</li>
+      <li><b>ימי סופ"ש:</b> כמה ימי שישי ושבת נופלים אצל כל הורה. מודל יכול להיות שוויוני בימים ועדיין לא שוויוני בסופ"שים.</li>
+      <li><b>הרצף הארוך והקצר:</b> כמה ימים ברציפות הילדים אצל אותו הורה. רצף ארוך אצל הורה אחד הוא גם הזמן הארוך ביותר בלי לראות את ההורה השני.</li>
+      <li><b>מעברים:</b> כמה פעמים בחודש הילדים עוברים בית. כל מעבר כרוך באריזה, הסעה והסתגלות.</li>
+    </ul>
+
+    <h2>שאלות נפוצות</h2>
+    <div class="faq faq-list">
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">האם הכלי חינמי? צריך להירשם?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>הכלי חינמי לגמרי, ואין צורך בהרשמה.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">איפה נשמרת התוכנית, ומי רואה אותה?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>התוכנית נשמרת רק בדפדפן שבו עובדים. היא לא נשלחת לשום שרת, ואף אחד אחר לא רואה אותה אלא אם משתפים אותה.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">איך משתפים את התוכנית עם ההורה השני?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>הכפתור "שיתוף בקישור" יוצר קישור שמכיל את כל התוכנית. מי שפותח את הקישור רואה בדיוק את אותו לוח, ויכול להמשיך לערוך אותו אצלו.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">אפשר להכניס את התוכנית ליומן בטלפון?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>כן. הכפתור "ייצוא ליומן" מוריד קובץ שאפשר לייבא ל-Google Calendar, לאאוטלוק או ליומן של אייפון. הקובץ מכסה 12 חודשים.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">אצלנו השבוע מתחיל ביום שני. זה אפשרי?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>כן. בלחיצה על "התאמה אישית", מתחת לתוצאות, אפשר לבחור את היום הראשון בשבוע, והמודלים מתעדכנים לפיו.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span class="faq-question-text">האם הכלי מחליף הסכם או ייעוץ משפטי?</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer"><p>לא. הכלי עוזר לתכנן ולראות את החלוקה, אבל הוא לא מחליף הסכם הורות, גישור או ייעוץ משפטי.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="credit">
+    <p>הכלי נבנה על ידי <strong>ויקי כץ</strong> · פיתוח סוכני AI והטמעת מערכות</p>
+    <p>בחיפוש אחר משרה בהטמעת סוכני AI ומערכות, ובמקביל זמינות לפרויקטים כפרילנס.</p>
+    <p class="cta">יש רעיון לכלי, פידבק או הצעת עבודה? <a href="mailto:avodat.nemalim@gmail.com?subject=%D7%9E%D7%AA%D7%9B%D7%A0%D7%9F%20%D7%96%D7%9E%D7%A0%D7%99%20%D7%A9%D7%94%D7%95%D7%AA">בואו נדבר</a> · <a href="https://www.linkedin.com/in/vickatz-avodat-nemalim/" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../">vickatz.com</a> · <a href="../../en/custody/" hreflang="en" lang="en">English</a></p>
+    <span class="print-only">vickatz.com/custody</span>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
