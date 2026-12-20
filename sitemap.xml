@@ -41,4 +41,8 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://vickatz.com/custody/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vickatz.com/en/custody/"/>
   </url>
+  <url>
+    <loc>https://vickatz.com/custody/layers/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
 </urlset>

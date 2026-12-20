@@ -151,3 +151,33 @@ header.site-header{position:relative;top:auto;margin-top:18px}
 .cp .guide .faq-question{font-size:17px;padding:14px 18px}
 .cp .guide .faq-answer{padding:0 18px 14px}
 .cp .guide .faq-answer p{margin:0}
+/* mode switch: one arrangement / several arrangements (blended families) */
+.cp .mode{display:inline-flex;border:1px solid var(--c-line);border-radius:12px;padding:3px;gap:3px;background:var(--c-panel);margin:0 0 14px}
+.cp .mode span,.cp .mode a{padding:7px 14px;border-radius:9px;min-height:40px;display:flex;align-items:center;gap:6px;font-weight:500;text-decoration:none;color:var(--c-ink)}
+.cp .mode span{background:var(--c-ink);color:var(--c-panel)}
+.cp .mode a:hover{background:var(--c-field)}
+.cp .mode small{font-size:12px;color:var(--c-mute);font-weight:400}
+/* holidays and vacations: yellow tag for a holiday, light strip along the bottom for a school vacation */
+.cp{--c-hol:#F2C14E;--c-hol-ink:#3A2A08;--c-vac:#F8DE8C}
+.cp .day .hol{position:relative;align-self:flex-start;max-width:100%;font-size:12px;font-weight:700;line-height:1.2;background:var(--c-hol);color:var(--c-hol-ink);border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp .day.hv{box-shadow:inset 0 -8px 0 var(--c-vac)}
+.cp .hlist{margin-top:14px;border-top:1px solid var(--c-line);padding-top:12px;font-size:15px}
+.cp .hlist[hidden]{display:none}
+.cp .hlist .hl-t{font-weight:700;margin:0 0 6px}
+.cp .hlist ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cp .hlist li{display:flex;align-items:baseline;gap:8px}
+.cp .hlist b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
+.cp .hlist .hk{flex:none;width:12px;height:12px;border-radius:3px;background:var(--c-hol);transform:translateY(1px)}
+.cp .hlist li.v .hk{height:6px;background:var(--c-vac);border:1px solid #D9B45A}
+.cp .hlist .hl-e{color:var(--c-mute);font-size:14px;margin:6px 0 0}
+.cp .holpick{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--c-line)}
+.cp .holpick .hp-t{font-weight:700;margin:0 0 4px}
+.cp .hcks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.cp .names .hck{display:flex;flex-direction:row;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-size:15px;color:var(--c-ink);margin:0}
+.cp .names .hck input{margin:0;flex:none;width:20px;height:20px;accent-color:var(--accent-dark,#B5541C)}
+@media(max-width:600px){
+  .cp .day .hol{font-size:0;padding:0;width:9px;height:9px;border-radius:50%;align-self:flex-end;box-shadow:0 0 0 1.5px #fff}
+  .cp .day.hv{box-shadow:inset 0 -6px 0 var(--c-vac)}
+}
+@media(prefers-color-scheme:dark){.cp{--c-vac:#E8CF7E}}
+@media print{.cp .mode,.cp .holpick{display:none!important}}

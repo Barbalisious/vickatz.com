@@ -58,10 +58,14 @@ const iso=t=>new Date(t).toISOString().slice(0,10);
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 const now=new Date(), TODAY=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
 const off=(t,ws)=>(new Date(t).getUTCDay()-ws+7)%7;
-const DEF={n1:T.n1,n2:T.n2,ws:T.ws,start:iso(TODAY-off(TODAY,T.ws)*DAY),preset:'2354',swap:false,edits:{},y:now.getFullYear(),m:now.getMonth(),cycle:true}; // first visit opens on the sample month
+const DEF={n1:T.n1,n2:T.n2,ws:T.ws,start:iso(TODAY-off(TODAY,T.ws)*DAY),preset:'2354',swap:false,edits:{},y:now.getFullYear(),m:now.getMonth(),cycle:true,hol:LANG==='he'?['jewish','school']:[]}; // first visit opens on the sample month
 let st=Object.assign({},DEF);
 try{const raw=localStorage.getItem(T.key);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
 if(st.ws!==0&&st.ws!==1)st.ws=T.ws;
+if(!Array.isArray(st.hol))st.hol=DEF.hol.slice();
+// holidays come from holidays.js; with no data file or no picker on the page, nothing is shown
+const HOL=window.CPH&&document.getElementById('holsel')?window.CPH:null;
+const holOn=()=>HOL&&!st.cycle&&st.hol.length;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -96,12 +100,21 @@ function render(){
     const t=start+i*DAY,w=whoV(t),k=iso(t),inM=st.cycle||new Date(t).getUTCMonth()===new Date(first).getUTCMonth();
     const label=st.cycle?i+1:new Date(t).getUTCDate();
     const hand=w!==whoV(t-DAY);
-    const aria=new Date(t).toLocaleDateString(T.locale,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', '+T.at+name(w)+(hand?T.handoff:'');
-    h+='<div class="day '+w+(inM?'':' out')+(st.edits[k]?' edited':'')+(hand?' hand p'+flip(w):'')+(t===TODAY&&!st.cycle?' today':'')+'" data-t="'+t+'" tabindex="0" role="gridcell" aria-label="'+esc(aria)+'"><span class="n">'+label+'</span><span class="who">'+esc(name(w))+'</span></div>';
+    const hd=holOn()?HOL.day(t,st.hol):null;
+    const aria=new Date(t).toLocaleDateString(T.locale,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', '+T.at+name(w)+(hand?T.handoff:'')+(hd&&hd.tags.length?', '+hd.tags.join(', '):'')+(hd&&hd.vac?', חופשה':'');
+    h+='<div class="day '+w+(inM?'':' out')+(st.edits[k]?' edited':'')+(hand?' hand p'+flip(w):'')+(t===TODAY&&!st.cycle?' today':'')+(hd&&hd.vac?' hv':'')+(hd&&hd.mark?' hm':'')+'" data-t="'+t+'" tabindex="0" role="gridcell" aria-label="'+esc(aria)+'"><span class="n">'+label+'</span>'+(hd&&hd.tags.length?'<span class="hol">'+esc(hd.tags[0])+'</span>':'<span class="who">'+esc(name(w))+'</span>')+'</div>';
   }
-  $('grid').innerHTML=h;stats();save();
+  $('grid').innerHTML=h;holList(first,last);stats();save();
 }
 
+function holList(first,last){
+  const el=$('hlist');if(!el)return;
+  if(!holOn()){el.hidden=true;el.innerHTML='';return}
+  const L=HOL.list(first,last,st.hol);
+  el.hidden=false;
+  el.innerHTML='<p class="hl-t">חגים וחופשות החודש</p>'+(L.length?'<ul>'+L.map(r=>'<li class="'+(r.vac?'v':'m')+'"><span class="hk" aria-hidden="true"></span><b dir="ltr">'+r.when+'</b> '+esc(r.name)+'</li>').join('')+'</ul>':'<p class="hl-e">אין החודש חגים או חופשות מהסוגים שנבחרו.</p>')+
+    (st.hol.includes('school')&&last>HOL.schoolUntil?'<p class="hl-e">חופשות בית הספר מעודכנות עד סוף שנת הלימודים תשפ״ז.</p>':'');
+}
 function calc(first,last){
   const lo=first-14*DAY,hi=last+14*DAY;
   const c={a:0,b:0},we={a:0,b:0},run={a:0,b:0},sh={a:99,b:99};let ho=0,cur=null,len=0,rs=0;
@@ -163,11 +176,15 @@ $('n1').oninput=e=>{st.n1=e.target.value;render()};
 $('n2').oninput=e=>{st.n2=e.target.value;render()};
 $('start').onchange=e=>{if(!e.target.value)return;push();st.start=e.target.value;const s=new Date(parse(st.start));st.y=s.getUTCFullYear();st.m=s.getUTCMonth();render()};
 $('ws').onchange=e=>{push();st.ws=+e.target.value;render();track('ws-'+st.ws)};
+if(HOL){
+  $('holsel').innerHTML=Object.entries(HOL.groups).map(([k,g])=>'<label class="hck"><input type="checkbox" value="'+k+'"'+(st.hol.includes(k)?' checked':'')+'>'+g.he+'</label>').join('');
+  $('holsel').onchange=e=>{const v=e.target.value;st.hol=e.target.checked?[...new Set([...st.hol,v])]:st.hol.filter(x=>x!==v);render();track('hol-'+v+'-'+(e.target.checked?1:0))};
+}
 
 // share link: the whole plan lives in the #fragment, which browsers never send to a server
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
-function shareURL(){return location.origin+location.pathname+'#p='+enc({a:st.n1,b:st.n2,s:st.start,k:st.ws,p:st.preset,w:st.swap?1:0,e:st.edits})}
+function shareURL(){return location.origin+location.pathname+'#p='+enc({a:st.n1,b:st.n2,s:st.start,k:st.ws,p:st.preset,w:st.swap?1:0,e:st.edits,h:st.hol})}
 $('share').onclick=async()=>{
   const url=shareURL();track('share');
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:T.title,url});return}catch(e){if(e.name==='AbortError')return}}
@@ -176,7 +193,7 @@ $('share').onclick=async()=>{
 };
 if(location.hash.startsWith('#p=')){
   try{const o=dec(location.hash.slice(3));
-    if(o.p&&PRE[o.p]){st.n1=o.a??st.n1;st.n2=o.b??st.n2;st.start=o.s||st.start;st.ws=o.k===0||o.k===1?o.k:st.ws;st.preset=o.p;st.swap=!!o.w;st.edits=o.e&&typeof o.e==='object'?o.e:{};st.cycle=false;
+    if(o.p&&PRE[o.p]){st.n1=o.a??st.n1;st.n2=o.b??st.n2;st.start=o.s||st.start;st.ws=o.k===0||o.k===1?o.k:st.ws;st.preset=o.p;st.swap=!!o.w;st.edits=o.e&&typeof o.e==='object'?o.e:{};if(Array.isArray(o.h))st.hol=o.h;st.cycle=false;
       $('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;setTimeout(()=>toast(T.opened),300);track('open-shared')}
   }catch(e){setTimeout(()=>toast(T.badLink),300)}
   history.replaceState(null,'',location.pathname+location.search);

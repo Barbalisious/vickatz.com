@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>מתכנן זמני שהות – כמה ילדים</title>
-<meta name="robots" content="noindex, nofollow">
+<title>מתכנן זמני שהות למשפחות מעורבות – כמה סידורים בלוח אחד</title>
+<meta name="description" content="כלי חינמי למשפחות מעורבות: כמה סידורי שהות בלוח אחד. רואים בכל יום אילו ילדים בבית, מתי כולם יחד ומתי אין ילדים. בלי הרשמה, הנתונים נשארים בדפדפן.">
+<link rel="canonical" href="https://vickatz.com/custody/layers/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://vickatz.com/custody/layers/">
+<meta property="og:title" content="מתכנן זמני שהות – כמה סידורים בלוח אחד">
+<meta property="og:description" content="למשפחות מעורבות: כמה סידורי שהות בלוח אחד. חינם, בלי הרשמה.">
+<meta property="og:image" content="https://vickatz.com/pics/og-custody-he.jpg">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<script data-goatcounter="https://vickatz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../holidays.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -32,12 +42,12 @@ button,select,input{font:500 16px Rubik,system-ui,sans-serif;color:var(--ink)}
 </style>
 <header class="top">
   <div>
-    <h1>מתכנן זמני שהות <span style="white-space:nowrap">– כמה ילדים</span><span class="badge">אב-טיפוס</span></h1>
+    <h1>מתכנן זמני שהות <span style="white-space:nowrap">– כמה סידורים</span><span class="badge">בטא</span></h1>
     <p>כמה סידורי שהות בלוח אחד: בכל יום רואים אילו ילדים בבית, מתי כולם יחד ומתי אין ילדים בכלל.</p>
   </div>
   <nav class="seg" aria-label="מצב">
-    <a href="/custody/">ילד אחד</a>
-    <span aria-current="page">כמה ילדים</span>
+    <a href="/custody/">סידור אחד</a>
+    <span aria-current="page">כמה סידורים</span>
   </nav>
 </header>
 
@@ -75,6 +85,29 @@ button.day{cursor:pointer}
 .legend span{display:flex;align-items:center;gap:6px}
 .sw{width:18px;height:7px;border-radius:2px}
 .edit-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#share{margin-inline-start:auto;border-color:var(--acc);color:var(--acc);font-weight:700}
+:root{--hol:#F2C14E;--hol-ink:#3A2A08;--vac:#F2D98A}
+.day .top-r{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.day .hol{font-size:11px;font-weight:700;line-height:1.2;background:var(--hol);color:var(--hol-ink);border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day.hv{box-shadow:inset 0 -7px 0 var(--vac)}
+@media(max-width:600px){.day .hol{font-size:0;padding:0;width:9px;height:9px;flex:none;border-radius:50%}.day.hv{box-shadow:inset 0 -4px 0 var(--vac)}}
+.hlist{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.hlist[hidden]{display:none}
+.hlist .hl-t{font-weight:700;margin:0 0 6px}
+.hlist ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hlist li{display:flex;align-items:baseline;gap:8px}
+.hlist b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
+.hlist .hk{flex:none;width:12px;height:12px;border-radius:3px;background:var(--hol)}
+.hlist li.v .hk{height:6px;background:var(--vac);border:1px solid #C9A447}
+.hlist .hl-e{color:var(--mute);font-size:14px;margin:6px 0 0}
+.holpick{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:16px 0 0;padding:12px 14px}
+.holpick legend{font-weight:700;padding:0 4px}
+.hcks{display:flex;flex-wrap:wrap;gap:4px 14px}
+.hck{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-size:15px}
+.hck input{width:20px;height:20px;accent-color:var(--acc)}
+.holpick .note{margin:4px 0 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="layout">
 <main>
@@ -94,9 +127,11 @@ button.day{cursor:pointer}
     <span><i class="sw" style="background:var(--line)"></i>פס אפור: בבית השני</span>
   </div>
   <p class="legend" style="margin-top:6px" id="hint"></p>
+  <div class="hlist" id="hlist" hidden></div>
   <div class="edit-bar">
     <button class="btn" id="undo" disabled>ביטול פעולה</button>
     <button class="btn" id="reset">ניקוי שינויים ידניים</button>
+    <button class="btn" id="share">שיתוף בקישור</button>
   </div>
 </main>
 
@@ -166,9 +201,15 @@ button.day{cursor:pointer}
     <h2>הסידורים בבית</h2>
     <label class="field">היום הראשון בשבוע<select id="ws"><option value="0">יום ראשון</option><option value="1">יום שני</option></select></label>
   </div>
-  <p class="note">דוגמה: שני סידורים שונים. סידור יכול לכלול ילד אחד או כמה ילדים שעוברים יחד. אפשר לשנות הכול ולהוסיף עד 4 סידורים. הנתונים נשמרים רק בדפדפן הזה.</p>
+  <p class="note">דוגמה: שני סידורים שונים. סידור יכול לכלול ילד אחד או כמה ילדים שעוברים יחד. אפשר לשנות הכול ולהוסיף עד 4 סידורים. הנתונים נשמרים רק בדפדפן הזה, וכדי להעביר אותם למישהו אחר יש כפתור "שיתוף בקישור" מתחת ללוח.</p>
   <div class="klist" id="klist"></div>
+  <fieldset class="holpick">
+    <legend>חגים וחופשות בלוח</legend>
+    <div class="hcks" id="holsel"></div>
+    <p class="note">החגים מוצגים בלוח בלבד, ולא משנים את הסידורים. תאריכי החגים המוסלמיים משוערים. חופשות בית הספר לפי לוח משרד החינוך לבתי ספר יסודיים.</p>
+  </fieldset>
 </section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </div>
 
@@ -193,12 +234,27 @@ const off=(t,ws)=>(new Date(t).getUTCDay()-ws+7)%7;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wkStart=iso(TODAY-off(TODAY,0)*DAY);
-const DEF={ws:0,view:-1,y:now.getFullYear(),m:now.getMonth(),kids:[
+const DEF={ws:0,view:-1,hol:['jewish','school'],y:now.getFullYear(),m:now.getMonth(),kids:[
   {c:0,name:'עמית',start:wkStart,preset:'2354',swap:false,edits:{}},
   {c:1,name:'שחר',start:wkStart,preset:'week',swap:false,edits:{}}
 ]};
 let st=JSON.parse(JSON.stringify(DEF));
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(Array.isArray(o.kids)&&o.kids.length)st=Object.assign(st,o)}}catch(e){}
+if(!Array.isArray(st.hol))st.hol=DEF.hol.slice();
+const HOL=window.CPH||null;
+const track=p=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'custody-layers-'+p,title:p,event:true})}catch(e){}};
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+// share link: the whole household lives in the #fragment, which browsers never send to a server
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+if(location.hash.startsWith('#h=')){
+  try{const o=dec(location.hash.slice(3));
+    if(Array.isArray(o.k)&&o.k.length&&o.k.length<=MAX){
+      st.kids=o.k.map((k,i)=>({c:[0,1,2,3].includes(k.c)?k.c:i,name:String(k.n||'').slice(0,20),start:/^\d{4}-\d\d-\d\d$/.test(k.s)?k.s:wkStart,preset:PRE[k.p]?k.p:'week',swap:!!k.w,edits:k.e&&typeof k.e==='object'?k.e:{}}));
+      st.ws=o.ws===1?1:0;if(Array.isArray(o.h))st.hol=o.h;st.view=-1;setTimeout(()=>toast('נפתח לוח ששותף בקישור'),300);track('open-shared')}
+  }catch(e){setTimeout(()=>toast('הקישור לא תקין, נטען הלוח האחרון'),300)}
+  history.replaceState(null,'',location.pathname+location.search);
+}
 let hist=[],fm=null,fk=[];
 const active=()=>!!fm||fk.length>0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -231,14 +287,22 @@ function renderCal(){
     const t=start+i*DAY,k=iso(t),inM=new Date(t).getUTCMonth()===st.m;
     const bars=shown.map(j=>{const c=st.kids[j];return '<span class="bar'+(who(c,t)==='a'?' in':'')+'" style="--kc:var(--k'+c.c+')"></span>'}).join('');
     const inNames=shown.filter(j=>who(st.kids[j],t)==='a').map(j=>kname(st.kids[j],j));
-    const dl=new Date(t).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', '+(inNames.length?'בבית: '+inNames.join(', '):'אין ילדים בבית');
-    const cls='day'+(inM?'':' out')+(t===TODAY?' today':'')+(solo&&st.kids[st.view].edits[k]?' ed':'')+(active()&&!match(t)?' dim':'');
-    const inner='<span class="n">'+new Date(t).getUTCDate()+'</span><span class="bars">'+bars+'</span>';
+    const dl=new Date(t).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', '+(inNames.length?'בבית: '+inNames.join(', '):'אין ילדים בבית')+(HOL&&st.hol.length?(()=>{const x=HOL.day(t,st.hol);return (x.tags.length?', '+x.tags.join(', '):'')+(x.vac?', חופשה':'')})():'');
+    const cls='day'+(inM?'':' out')+(t===TODAY?' today':'')+(solo&&st.kids[st.view].edits[k]?' ed':'')+(active()&&!match(t)?' dim':'')+(HOL&&st.hol.length&&HOL.day(t,st.hol).vac?' hv':'');
+    const hd=HOL&&st.hol.length?HOL.day(t,st.hol):null;
+    const inner='<span class="top-r"><span class="n">'+new Date(t).getUTCDate()+'</span>'+(hd&&hd.tags.length?'<span class="hol">'+esc(hd.tags[0])+'</span>':'')+'</span><span class="bars">'+bars+'</span>';
     h+=solo?'<button class="'+cls+'" role="gridcell" data-t="'+t+'" aria-label="'+esc(dl)+'">'+inner+'</button>':'<div class="'+cls+'" role="gridcell" aria-label="'+esc(dl)+'">'+inner+'</div>';
   }
-  $('grid').innerHTML=h;stats(first,last);save();
+  $('grid').innerHTML=h;holList(first,last);stats(first,last);save();
 }
 
+function holList(first,last){
+  const el=$('hlist');
+  if(!HOL||!st.hol.length){el.hidden=true;el.innerHTML='';return}
+  const L=HOL.list(first,last,st.hol);el.hidden=false;
+  el.innerHTML='<p class="hl-t">חגים וחופשות החודש</p>'+(L.length?'<ul>'+L.map(r=>'<li class="'+(r.vac?'v':'m')+'"><span class="hk" aria-hidden="true"></span><b dir="ltr">'+r.when+'</b> '+esc(r.name)+'</li>').join('')+'</ul>':'<p class="hl-e">אין החודש חגים או חופשות מהסוגים שנבחרו.</p>')+
+    (st.hol.includes('school')&&last>HOL.schoolUntil?'<p class="hl-e">חופשות בית הספר מעודכנות עד סוף שנת הלימודים תשפ״ז.</p>':'');
+}
 function stats(first,last){
   const cnt={all:0,some:0,none:0},we={all:0,none:0},kids=st.kids.map(()=>0);let ho=0,ho2=0;
   const run={all:0,none:0};let cur=null,len=0,rs=0;
@@ -312,6 +376,16 @@ $('today').onclick=()=>{st.y=now.getFullYear();st.m=now.getMonth();renderCal()};
 $('undo').onclick=()=>{const p=hist.pop();if(p)st.kids=JSON.parse(p);$('undo').disabled=!hist.length;renderKids();renderCal()};
 $('reset').onclick=()=>{push();st.kids.forEach(k=>k.edits={});renderCal()};
 $('ws').value=st.ws;$('ws').onchange=e=>{push();st.ws=+e.target.value;renderCal()};
+if(HOL){
+  $('holsel').innerHTML=Object.entries(HOL.groups).map(([k,g])=>'<label class="hck"><input type="checkbox" value="'+k+'"'+(st.hol.includes(k)?' checked':'')+'>'+g.he+'</label>').join('');
+  $('holsel').onchange=e=>{const v=e.target.value;st.hol=e.target.checked?[...new Set([...st.hol,v])]:st.hol.filter(x=>x!==v);renderCal();track('hol-'+v+'-'+(e.target.checked?1:0))};
+}else document.querySelector('.holpick').hidden=true;
+$('share').onclick=async()=>{
+  const url=location.origin+location.pathname+'#h='+enc({ws:st.ws,h:st.hol,k:st.kids.map(k=>({c:k.c,n:k.name,s:k.start,p:k.preset,w:k.swap?1:0,e:k.edits}))});track('share');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'זמני שהות – הבית שלנו',url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('הקישור הועתק. מי שיפתח אותו יראה את אותו לוח.')}
+  catch(e){toast('לא הצלחתי להעתיק. הקישור נמצא עכשיו בסרגל הכתובת.');history.replaceState(null,'',url)}
+};
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();$('undo').click()}});
 
 renderKids();renderCal();

@@ -26,10 +26,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css?v=19">
-<link rel="stylesheet" href="planner.css?v=7">
+<link rel="stylesheet" href="planner.css?v=8">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script data-goatcounter="https://vickatz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="planner.js?v=7" defer></script>
+<script src="holidays.js?v=1" defer></script>
+<script src="planner.js?v=8" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -115,6 +116,10 @@
 <main class="cp">
   <h1>סימולטור הורות משותפת</h1>
   <p class="sub">כלי חינמי לתכנון זמני השהות בין שני הבתים. בלי הרשמה, והמידע נשאר רק בדפדפן שלך.</p>
+  <nav class="mode" aria-label="סוג התכנון">
+    <span aria-current="page">סידור אחד</span>
+    <a href="layers/">כמה סידורים <small>משפחה מעורבת</small></a>
+  </nav>
 
   <section class="card pick">
     <label class="pick-l" for="preset">בחירת מודל חלוקת זמנים</label>
@@ -145,6 +150,7 @@
         <span><span class="notch"></span>יום מעבר (הפס בצבע ההורה שמסר)</span>
         <span class="ed"><span class="dot" style="background:var(--c-mute);width:8px;height:8px"></span>שונה ידנית</span>
       </div>
+      <div class="hlist" id="hlist" hidden></div>
       <div class="tools edit">
         <button class="cbtn" id="reset">איפוס שינויים</button>
         <button class="cbtn" id="undo" disabled>ביטול פעולה</button>
@@ -170,7 +176,7 @@
 
       <section class="card names">
         <details class="set" id="settings">
-          <summary><span>התאמה אישית: שמות ההורים, תחילת המחזור ועוד</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span>התאמה אישית: שמות ההורים, חגים, תחילת המחזור ועוד</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="pair">
             <label>שם הורה א׳<input id="n1" maxlength="16" autocomplete="off" placeholder="הורה א׳"></label>
             <label>שם הורה ב׳<input id="n2" maxlength="16" autocomplete="off" placeholder="הורה ב׳"></label>
@@ -185,6 +191,11 @@
             <label>השבוע הראשון במחזור<input id="start" type="date"></label>
             <label>היום הראשון בשבוע<select id="ws"></select></label>
             <p class="hint">התאריך שנבחר קובע איזה שבוע בלוח הוא השבוע הראשון במחזור, ולכן גם אצל מי כל סופ״ש. הייצוא ליומן מתחיל ממנו.</p>
+          </div>
+          <div class="holpick" role="group" aria-labelledby="holpick-t">
+            <p class="hp-t" id="holpick-t">חגים וחופשות בלוח</p>
+            <div class="hcks" id="holsel"></div>
+            <p class="hint">החגים מוצגים בלוח בלבד, ולא משנים את החלוקה. תאריכי החגים המוסלמיים משוערים, כי הם תלויים בראיית הירח. חופשות בית הספר לפי לוח משרד החינוך לבתי ספר יסודיים.</p>
           </div>
         </details>
       </section>
