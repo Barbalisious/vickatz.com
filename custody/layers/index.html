@@ -2,217 +2,183 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מתכנן זמני שהות למשפחות מעורבות – כמה סידורים בלוח אחד</title>
 <meta name="description" content="כלי חינמי למשפחות מעורבות: כמה סידורי שהות בלוח אחד. רואים בכל יום אילו ילדים בבית, מתי כולם יחד ומתי אין ילדים. בלי הרשמה, הנתונים נשארים בדפדפן.">
 <link rel="canonical" href="https://vickatz.com/custody/layers/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Vicki Katz">
 <meta property="og:url" content="https://vickatz.com/custody/layers/">
-<meta property="og:title" content="מתכנן זמני שהות – כמה סידורים בלוח אחד">
+<meta property="og:title" content="סימולטור הורות משותפת – כמה סידורים בלוח אחד">
 <meta property="og:description" content="למשפחות מעורבות: כמה סידורי שהות בלוח אחד. חינם, בלי הרשמה.">
 <meta property="og:image" content="https://vickatz.com/pics/og-custody-he.jpg">
+<meta name="theme-color" content="#FBF3E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=19">
+<link rel="stylesheet" href="../planner.css?v=8">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <script data-goatcounter="https://vickatz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../holidays.js?v=1"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FBF3E4,#1E1712);--panel:light-dark(#fff,#2B2018);--field:light-dark(#fff,#261C15);--ink:light-dark(#2B1E14,#F3E4C6);--mute:light-dark(#6B5A44,#B8A688);--line:light-dark(#E6D6BC,#45362A);--acc:light-dark(#B5541C,#F0A860);--all:light-dark(#F6DFAE,#5A4220);--none:light-dark(#EFE6D6,#2A221B);--k0:light-dark(#9A3B22,#C45A3B);--k1:light-dark(#3E6E9E,#5B8DC0);--k2:light-dark(#A86C12,#D69A35);--k3:light-dark(#76468A,#A57AB8)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
-button,select,input{font:500 16px Rubik,system-ui,sans-serif;color:var(--ink)}
-:focus-visible{outline:2px solid var(--k1);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* layers page only: what the single-arrangement tool doesn't have. Everything else comes from planner.css */
+.cp{--k0:var(--c-a);--k1:var(--c-b);--k2:#A86C12;--k3:#76468A;--c-off:light-dark(#E6D6BC,#45362A)}
+@media(prefers-color-scheme:dark){.cp{--k2:#D69A35;--k3:#A57AB8}}
+.cp .badge{display:inline-block;font-size:13px;font-weight:500;border:1px solid var(--accent-text);color:var(--accent-text);border-radius:999px;padding:1px 10px;vertical-align:8px;margin-inline-start:8px}
+.cp .views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.cp .views button{border:1px solid var(--c-line);background:var(--c-field);color:var(--c-ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;display:flex;align-items:center;gap:7px;font:500 15px Rubik,sans-serif}
+.cp .views button[aria-pressed=true]{background:var(--c-ink);color:var(--c-panel);border-color:var(--c-ink)}
+.cp .views i{width:12px;height:6px;border-radius:2px;background:var(--kc)}
+.cp .views .lbl{font-size:13px;color:var(--c-mute);margin-inline-start:6px}
+.cp .bar{align-items:center}
+.cp .howto{font-size:14px;line-height:1.5;color:var(--c-ink);margin:0 0 10px;background:var(--c-field);border:1px solid var(--c-line);border-inline-start:4px solid var(--kc,var(--c-line));border-radius:10px;padding:8px 12px;min-height:calc(6em + 18px)}
+.cp .howto[hidden]{display:none}
+.cp .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--accent-text);text-decoration:underline;cursor:pointer}
+.cp .lday{border-radius:10px;padding:7px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:var(--c-field);border:1px solid var(--c-line);font:inherit;color:inherit;text-align:start;position:relative}
+.cp button.lday{cursor:pointer}
+.cp .lday .n{font-weight:700;font-size:17px;line-height:1}
+.cp .lday.out{opacity:.3}
+.cp .lday.today{outline:2px solid var(--c-ink);outline-offset:2px}
+.cp .lday .top-r{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.cp .lday .hol{font-size:11px;font-weight:700;line-height:1.2;background:var(--c-hol);color:var(--c-hol-ink);border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp .lday.hv{box-shadow:inset 0 -7px 0 var(--c-vac)}
+.cp .lday.dim{opacity:.22}
+.cp .lday.ed::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:6px;height:6px;border-radius:50%;background:var(--c-mute)}
+.cp .bars{display:grid;gap:3px}
+.cp .lbar{height:7px;border-radius:3px;background:var(--c-off)}
+.cp .lbar.in{background:var(--kc)}
+
+@media(max-width:600px){.cp .lday{padding:4px;min-height:68px;border-radius:8px}.cp .lbar{height:5px}.cp .bars{gap:2px}.cp .lday .hol{font-size:0;padding:0;width:9px;height:9px;flex:none;border-radius:50%}.cp .lday.hv{box-shadow:inset 0 -5px 0 var(--c-vac)}}
+.cp .sw{width:18px;height:7px;border-radius:2px;display:inline-block}
+.cp .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.cp .big button{border-radius:10px;padding:10px 8px;text-align:center;border:1px solid var(--c-line);background:var(--c-field);color:var(--c-ink);cursor:pointer;font-family:Rubik,sans-serif}
+.cp .big button[aria-pressed=true],.cp .kbtn[aria-pressed=true]{border-color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-ink)}
+.cp .big b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.cp .big small{font-size:13px;color:var(--c-mute)}
+.cp .lrows{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 12px;font-size:15px;margin:0}
+.cp .lrows dt{color:var(--c-mute)}.cp .lrows dd{margin:0;font-weight:500;text-align:end;font-variant-numeric:tabular-nums}
+.cp .sep{border-top:1px solid var(--c-line);margin:12px 0;grid-column:1/-1}
+.cp .kbtns{display:grid;gap:6px}
+.cp .kbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--c-line);color:var(--c-ink);padding:6px 0;font:400 15px Rubik,sans-serif}
+.cp .kbtn:last-child{border-bottom:0}
+.cp .kbtn b{font-weight:500;font-variant-numeric:tabular-nums}
+.cp .kd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kc);margin-inline-end:6px}
+.cp .ftip{font-size:13px;color:var(--c-mute);margin:0 0 8px}
+.cp .fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.cp .fbar[hidden]{display:none}
+.cp .kids{margin-top:24px}
+.cp .kids-h{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.cp .kids h2{margin:0;font-size:22px;font-weight:900}
+.cp .note{font-size:14px;color:var(--c-mute);margin:0 0 14px}
+.cp .klist{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-bottom:12px}
+.cp .kcard{background:var(--c-field);border:1px solid var(--c-line);border-top:6px solid var(--kc);border-radius:14px;padding:14px;display:grid;gap:10px}
+.cp .kcard label,.cp .lfield{display:grid;gap:4px;font-size:13px;color:var(--c-mute)}
+.cp .kcard input,.cp .kcard select,.cp .lfield select{width:100%}
+.cp .krow{display:flex;gap:8px;align-items:flex-end}
+.cp .krow label{flex:1}
+.cp .pdesc{font-size:13px;color:var(--c-mute);margin:0}
+.cp .add{border:2px dashed var(--c-line);border-radius:14px;background:transparent;min-height:56px;cursor:pointer;font:700 16px Rubik,sans-serif;color:var(--accent-text)}
+.cp .add:disabled{opacity:.45;cursor:default}
+.cp .hcks .hck{display:flex;flex-direction:row;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-size:15px;color:var(--c-ink)}
+.cp .hcks .hck input{width:20px;height:20px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--accent-dark,#B5541C)}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<style>
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
-.top h1{font-weight:900;font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px}
-.top p{margin:0;color:var(--mute);max-width:62ch}
-.badge{display:inline-block;font-size:13px;font-weight:500;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 10px;vertical-align:8px;margin-inline-start:8px}
-.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--panel)}
-.seg a,.seg span{padding:9px 14px;border-radius:9px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:500}
-.seg span{background:var(--ink);color:var(--bg)}
-</style>
-<header class="top">
-  <div>
-    <h1>מתכנן זמני שהות <span style="white-space:nowrap">– כמה סידורים</span><span class="badge">בטא</span></h1>
-    <p>כמה סידורי שהות בלוח אחד: בכל יום רואים אילו ילדים בבית, מתי כולם יחד ומתי אין ילדים בכלל.</p>
-  </div>
-  <nav class="seg" aria-label="מצב">
-    <a href="/custody/">סידור אחד</a>
-    <span aria-current="page">כמה סידורים</span>
+<main class="cp">
+  <h1>סימולטור הורות משותפת<span class="badge">בטא</span></h1>
+  <p class="sub">כמה סידורי שהות בלוח אחד: בכל יום רואים אילו ילדים בבית, מתי כולם יחד ומתי אין ילדים בכלל. בלי הרשמה, והמידע נשאר רק בדפדפן שלך.</p>
+  <nav class="mode" aria-label="סוג התכנון">
+    <a href="../">סידור אחד</a>
+    <span aria-current="page">כמה סידורים <small>משפחה מעורבת</small></span>
   </nav>
-</header>
 
-<style>
-.layout{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) 300px}}
-.month{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.month h2{margin:0;font-size:26px;font-weight:700}
-.nav{display:flex;gap:6px}
-.btn{background:var(--field);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn:hover{border-color:var(--mute)}.btn:disabled{opacity:.4;cursor:default}
-.arrow{width:44px;padding:0;font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.wd{font-size:13px;color:var(--mute);text-align:center;font-weight:500;padding-bottom:2px}
-.views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.views button{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;display:flex;align-items:center;gap:7px}
-.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.views i{width:12px;height:6px;border-radius:2px;background:var(--kc)}
-.views .lbl{font-size:13px;color:var(--mute);align-self:center;margin-inline-start:10px}
-.editing{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:10px;padding:8px 8px 8px 14px;padding-inline-start:14px;margin-bottom:10px;background:var(--panel);border:2px solid var(--kc)}
-.editing[hidden]{display:none}
-.editing p{margin:0;font-size:15px}
-.day{border-radius:10px;padding:7px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:var(--panel);border:1px solid var(--line);font:inherit;color:inherit;text-align:start;position:relative}
-button.day{cursor:pointer}
-.day .n{font-weight:700;font-size:17px;line-height:1}
-.day.out{opacity:.3}
-.day.today{outline:2px solid var(--ink);outline-offset:2px}
-.bars{display:grid;gap:3px}
-.bar{height:7px;border-radius:3px;background:var(--line)}
-.bar.in{background:var(--kc)}
-.solo .bar{height:22px;border-radius:5px}
-.day.ed::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:6px;height:6px;border-radius:50%;background:var(--mute)}
-@media(max-width:600px){.grid{gap:3px}.day{padding:4px;min-height:68px;border-radius:8px}.bar{height:5px}.bars{gap:2px}.solo .bar{height:16px}}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute);margin-top:12px}
-.legend span{display:flex;align-items:center;gap:6px}
-.sw{width:18px;height:7px;border-radius:2px}
-.edit-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#share{margin-inline-start:auto;border-color:var(--acc);color:var(--acc);font-weight:700}
-:root{--hol:#F2C14E;--hol-ink:#3A2A08;--vac:#F2D98A}
-.day .top-r{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.day .hol{font-size:11px;font-weight:700;line-height:1.2;background:var(--hol);color:var(--hol-ink);border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.day.hv{box-shadow:inset 0 -7px 0 var(--vac)}
-@media(max-width:600px){.day .hol{font-size:0;padding:0;width:9px;height:9px;flex:none;border-radius:50%}.day.hv{box-shadow:inset 0 -4px 0 var(--vac)}}
-.hlist{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
-.hlist[hidden]{display:none}
-.hlist .hl-t{font-weight:700;margin:0 0 6px}
-.hlist ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.hlist li{display:flex;align-items:baseline;gap:8px}
-.hlist b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
-.hlist .hk{flex:none;width:12px;height:12px;border-radius:3px;background:var(--hol)}
-.hlist li.v .hk{height:6px;background:var(--vac);border:1px solid #C9A447}
-.hlist .hl-e{color:var(--mute);font-size:14px;margin:6px 0 0}
-.holpick{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:16px 0 0;padding:12px 14px}
-.holpick legend{font-weight:700;padding:0 4px}
-.hcks{display:flex;flex-wrap:wrap;gap:4px 14px}
-.hck{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-size:15px}
-.hck input{width:20px;height:20px;accent-color:var(--acc)}
-.holpick .note{margin:4px 0 0}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;z-index:20}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-</style>
-<div class="layout">
-<main>
-  <div class="month">
-    <h2 id="mtitle"></h2>
-    <div class="nav">
-      <button class="btn arrow" id="prev" aria-label="החודש הקודם">›</button>
-      <button class="btn" id="today">היום</button>
-      <button class="btn arrow" id="next" aria-label="החודש הבא">‹</button>
+  <div class="layout">
+    <div class="cal card">
+      <div class="month">
+        <h2 id="mtitle"></h2>
+        <div class="nav" id="nav">
+          <button class="cbtn arrow" id="prev" aria-label="החודש הקודם">‹</button>
+          <button class="cbtn" id="today">היום</button>
+          <button class="cbtn arrow" id="next" aria-label="החודש הבא">›</button>
+        </div>
+      </div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="תצוגה">
+          <button id="v-cyc" aria-pressed="true">חודש לדוגמה</button>
+          <button id="v-cal" aria-pressed="false">לוח שנה</button>
+        </div>
+      </div>
+      <p class="howto" id="howto"></p>
+      <div class="views" id="views" role="group" aria-label="הסידורים בלוח"></div>
+      <div class="grid" id="grid" role="grid" aria-label="לוח"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--c-mute)"></i>פס צבוע: הילדים של הסידור בבית</span>
+        <span><i class="sw" style="background:var(--c-off)"></i>פס אפור: בבית השני</span>
+      </div>
+      <div class="hlist" id="hlist" hidden></div>
+      <div class="tools edit">
+        <button class="cbtn" id="reset">איפוס שינויים</button>
+        <button class="cbtn" id="undo" disabled>ביטול פעולה</button>
+      </div>
     </div>
+
+    <aside class="side">
+      <section class="card names">
+        <details class="set" id="settings">
+          <summary><span>התאמה אישית: הסידורים, השמות, חגים ועוד</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="note">סידור יכול לכלול ילד אחד או כמה ילדים שעוברים יחד. אפשר להוסיף עד 4 סידורים. הנתונים נשמרים רק בדפדפן הזה.</p>
+          <div class="klist" id="klist"></div>
+          <div class="fields">
+            <label>היום הראשון בשבוע<select id="ws"><option value="0">יום ראשון</option><option value="1">יום שני</option></select></label>
+          </div>
+          <div class="holpick" role="group" aria-labelledby="holpick-t">
+            <p class="hp-t" id="holpick-t">חגים וחופשות בלוח</p>
+            <div class="hcks" id="holsel"></div>
+            <p class="hint">החגים מוצגים בלוח שנה בלבד, ולא משנים את הסידורים. תאריכי החגים המוסלמיים משוערים, כי הם תלויים בראיית הירח. חופשות בית הספר לפי לוח משרד החינוך לבתי ספר יסודיים.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel card" aria-live="polite">
+        <h3 id="ptitle"></h3>
+        <div class="big">
+          <button data-m="all"><b id="s-all"></b><small>כולם בבית</small></button>
+          <button data-m="some"><b id="s-some"></b><small>חלק מהילדים</small></button>
+          <button data-m="none"><b id="s-none"></b><small>בלי ילדים</small></button>
+        </div>
+        <p class="ftip">לחיצה על אחד המספרים מדגישה בלוח את הימים שמתאימים לו.</p>
+        <dl class="lrows">
+          <dt>הרצף הארוך ביותר שכולם יחד</dt><dd id="s-runall"></dd>
+          <dt>הרצף הארוך ביותר בלי ילדים</dt><dd id="s-runnone"></dd>
+          <dt>ימי סופ״ש (שישי ושבת) שכולם בבית</dt><dd id="s-weall"></dd>
+          <dt>ימי סופ״ש בלי ילדים</dt><dd id="s-wenone"></dd>
+          <dt>ימים עם מעבר</dt><dd id="s-ho"></dd>
+          <dt>ימים עם יותר ממעבר אחד</dt><dd id="s-ho2"></dd>
+          <div class="sep"></div>
+        </dl>
+        <div class="kbtns" id="s-kids"></div>
+        <div class="fbar" id="fbar" hidden><span id="fcount"></span><button class="cbtn" id="fclear">ניקוי הסינון</button></div>
+      </section>
+
+      <section class="card">
+        <p class="group-t">שיתוף</p>
+        <div class="tools">
+          <button class="cbtn" id="share">שיתוף בקישור</button>
+        </div>
+      </section>
+    </aside>
   </div>
-  <div class="views" id="views" role="group" aria-label="תצוגה"></div>
-  <div class="editing" id="editing" hidden><p id="edtxt"></p><button class="btn" id="back">חזרה ללוח המשותף</button></div>
-  <div class="grid" id="grid" role="grid" aria-label="לוח חודשי"></div>
-  <div class="legend">
-    <span><i class="sw" style="background:var(--mute)"></i>פס צבוע: הילדים של הסידור בבית</span>
-    <span><i class="sw" style="background:var(--line)"></i>פס אפור: בבית השני</span>
-  </div>
-  <p class="legend" style="margin-top:6px" id="hint"></p>
-  <div class="hlist" id="hlist" hidden></div>
-  <div class="edit-bar">
-    <button class="btn" id="undo" disabled>ביטול פעולה</button>
-    <button class="btn" id="reset">ניקוי שינויים ידניים</button>
-    <button class="btn" id="share">שיתוף בקישור</button>
+
+  <div class="credit">
+    <p>הכלי נבנה על ידי <strong>ויקי כץ</strong> · פיתוח סוכני AI והטמעת מערכות</p>
+    <p>בחיפוש אחר משרה בהטמעת סוכני AI ומערכות, ובמקביל זמינות לפרויקטים כפרילנס.</p>
+    <p class="cta">יש רעיון לכלי, פידבק או הצעת עבודה? <a href="mailto:avodat.nemalim@gmail.com?subject=%D7%9E%D7%AA%D7%9B%D7%A0%D7%9F%20%D7%96%D7%9E%D7%A0%D7%99%20%D7%A9%D7%94%D7%95%D7%AA">בואו נדבר</a> · <a href="https://www.linkedin.com/in/vickatz-avodat-nemalim/" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../">vickatz.com</a></p>
   </div>
 </main>
-
-<style>
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start}
-@media(min-width:960px){.panel{position:sticky;top:16px}}
-.panel h3{margin:0 0 12px;font-size:17px}
-.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.big button{border-radius:10px;padding:10px 8px;text-align:center;border:1px solid var(--line);background:var(--field);cursor:pointer}
-.big button[aria-pressed=true],.kbtn[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.kbtns{display:grid;gap:6px}
-.kbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px}
-.kbtn b{font-weight:500;font-variant-numeric:tabular-nums}
-.ftip{font-size:13px;color:var(--mute);margin:0 0 8px}
-.fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px}
-.fbar[hidden]{display:none}
-.day.dim{opacity:.22}
-.big b{display:block;font-size:30px;font-weight:900;line-height:1.1}
-.big small{font-size:13px;color:var(--mute)}
-.rows{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 12px;font-size:15px;margin:0}
-.rows dt{color:var(--mute)}.rows dd{margin:0;font-weight:500;text-align:end;font-variant-numeric:tabular-nums}
-.sep{border-top:1px solid var(--line);margin:12px 0;grid-column:1/-1}
-.kd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kc);margin-inline-end:6px}
-</style>
-<aside class="panel" aria-live="polite">
-  <h3 id="ptitle">החודש במספרים</h3>
-  <div class="big">
-    <button data-m="all"><b id="s-all"></b><small>כולם בבית</small></button>
-    <button data-m="some"><b id="s-some"></b><small>חלק מהילדים</small></button>
-    <button data-m="none"><b id="s-none"></b><small>בלי ילדים</small></button>
-  </div>
-  <dl class="rows">
-    <dt>הרצף הארוך ביותר שכולם יחד</dt><dd id="s-runall"></dd>
-    <dt>הרצף הארוך ביותר בלי ילדים</dt><dd id="s-runnone"></dd>
-    <dt>ימי סופ״ש שכולם בבית</dt><dd id="s-weall"></dd>
-    <dt>ימי סופ״ש בלי ילדים</dt><dd id="s-wenone"></dd>
-    <dt>ימים עם מעבר</dt><dd id="s-ho"></dd>
-    <dt>ימים עם יותר ממעבר אחד</dt><dd id="s-ho2"></dd>
-    <div class="sep"></div>
-  </dl>
-  <p class="ftip">לחיצה על מספר או על ילד מדגישה את הימים בלוח. אפשר לבחור כמה ילדים יחד.</p>
-  <div class="kbtns" id="s-kids"></div>
-  <div class="fbar" id="fbar" hidden><span id="fcount"></span><button class="btn" id="fclear">ניקוי הסינון</button></div>
-</aside>
-</div>
-
-<style>
-.kids{margin-top:36px}
-.kids-h{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
-.kids h2{margin:0;font-size:24px;font-weight:900}
-.note{font-size:13px;color:var(--mute);margin:0 0 14px}
-.klist{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
-.kcard{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--kc);border-radius:14px;padding:14px;display:grid;gap:10px}
-.kcard label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-.kcard input,.kcard select,.field select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
-.krow{display:flex;gap:8px;align-items:flex-end}
-.krow label{flex:1}
-.rm{color:var(--mute)}
-.pdesc{font-size:13px;color:var(--mute);margin:0}
-.add{border:2px dashed var(--line);border-radius:14px;background:transparent;min-height:120px;cursor:pointer;font-weight:700;color:var(--acc)}
-.add:disabled{opacity:.45;cursor:default}
-.field{display:grid;gap:4px;font-size:13px;color:var(--mute);min-width:170px}
-.mn{unicode-bidi:isolate;white-space:nowrap}
-</style>
-<section class="kids">
-  <div class="kids-h">
-    <h2>הסידורים בבית</h2>
-    <label class="field">היום הראשון בשבוע<select id="ws"><option value="0">יום ראשון</option><option value="1">יום שני</option></select></label>
-  </div>
-  <p class="note">דוגמה: שני סידורים שונים. סידור יכול לכלול ילד אחד או כמה ילדים שעוברים יחד. אפשר לשנות הכול ולהוסיף עד 4 סידורים. הנתונים נשמרים רק בדפדפן הזה, וכדי להעביר אותם למישהו אחר יש כפתור "שיתוף בקישור" מתחת ללוח.</p>
-  <div class="klist" id="klist"></div>
-  <fieldset class="holpick">
-    <legend>חגים וחופשות בלוח</legend>
-    <div class="hcks" id="holsel"></div>
-    <p class="note">החגים מוצגים בלוח בלבד, ולא משנים את הסידורים. תאריכי החגים המוסלמיים משוערים. חופשות בית הספר לפי לוח משרד החינוך לבתי ספר יסודיים.</p>
-  </fieldset>
-</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-</div>
-
 <script>
 {
 const DAY=864e5,MAX=4,KEY='custody-multi-proto-v1';
@@ -225,7 +191,8 @@ const PRE={
   '2354':['2-3-5-4 · סופ״ש לסירוגין, רצפים ארוכים','מחזור של שבועיים, 4 מעברים בכל מחזור.',(d,w)=>[['a','a','b','b','b','a','a'],['a','a','a','b','b','b','b']][w][d]],
   'week':['שבוע-שבוע','מעבר אחד בשבוע.',(d,w)=>w?'b':'a'],
   'eow':['סופ״ש לסירוגין בבית שלנו','בכל השבוע בבית השני, וכל סופ״ש שני אצלנו.',(d,w)=>!w&&d>=5?'a':'b'],
-  'home':['תמיד אצלנו','הילד גר בבית הזה כל הזמן.',()=>'a']
+  'home':['תמיד אצלנו','הילד גר בבית הזה כל הזמן.',()=>'a'],
+  'blank':['לוח ריק · צביעה ידנית','כל הימים בבית השני. נקודת התחלה לצביעה ידנית.',()=>'b']
 };
 const iso=t=>new Date(t).toISOString().slice(0,10);
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
@@ -234,13 +201,14 @@ const off=(t,ws)=>(new Date(t).getUTCDay()-ws+7)%7;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wkStart=iso(TODAY-off(TODAY,0)*DAY);
-const DEF={ws:0,view:-1,hol:['jewish','school'],y:now.getFullYear(),m:now.getMonth(),kids:[
-  {c:0,name:'עמית',start:wkStart,preset:'2354',swap:false,edits:{}},
-  {c:1,name:'שחר',start:wkStart,preset:'week',swap:false,edits:{}}
+const DEF={ws:0,view:-1,cycle:true,hol:['jewish','school'],y:now.getFullYear(),m:now.getMonth(),kids:[
+  {c:0,name:'',start:wkStart,preset:'blank',swap:false,edits:{}},
+  {c:1,name:'',start:wkStart,preset:'blank',swap:false,edits:{}}
 ]};
 let st=JSON.parse(JSON.stringify(DEF));
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(Array.isArray(o.kids)&&o.kids.length)st=Object.assign(st,o)}}catch(e){}
 if(!Array.isArray(st.hol))st.hol=DEF.hol.slice();
+if(typeof st.cycle!=='boolean')st.cycle=true;
 const HOL=window.CPH||null;
 const track=p=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'custody-layers-'+p,title:p,event:true})}catch(e){}};
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -251,19 +219,24 @@ if(location.hash.startsWith('#h=')){
   try{const o=dec(location.hash.slice(3));
     if(Array.isArray(o.k)&&o.k.length&&o.k.length<=MAX){
       st.kids=o.k.map((k,i)=>({c:[0,1,2,3].includes(k.c)?k.c:i,name:String(k.n||'').slice(0,20),start:/^\d{4}-\d\d-\d\d$/.test(k.s)?k.s:wkStart,preset:PRE[k.p]?k.p:'week',swap:!!k.w,edits:k.e&&typeof k.e==='object'?k.e:{}}));
-      st.ws=o.ws===1?1:0;if(Array.isArray(o.h))st.hol=o.h;st.view=-1;setTimeout(()=>toast('נפתח לוח ששותף בקישור'),300);track('open-shared')}
+      st.ws=o.ws===1?1:0;if(Array.isArray(o.h))st.hol=o.h;st.view=-1;st.cycle=false;setTimeout(()=>toast('נפתח לוח ששותף בקישור'),300);track('open-shared')}
   }catch(e){setTimeout(()=>toast('הקישור לא תקין, נטען הלוח האחרון'),300)}
   history.replaceState(null,'',location.pathname+location.search);
 }
-let hist=[],fm=null,fk=[];
+let hist=[],fm=null,fk=[],on=[]; // on: arrangements shown; empty = all
 const active=()=>!!fm||fk.length>0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const push=()=>{hist.push(JSON.stringify(st.kids));if(hist.length>60)hist.shift();$('undo').disabled=false};
-const kname=(k,i)=>k.name.trim()||('סידור '+(i+1));
+const kname=(k,i)=>k.name.trim()||('סידור '+['א׳','ב׳','ג׳','ד׳'][i]);
 const init=(k,i)=>(k.name.trim()[0]||String(i+1));
 
 function base(k,t){const s=parse(k.start),a=s-off(s,st.ws)*DAY,n=Math.round((t-a)/DAY),w=((Math.floor(n/7)%2)+2)%2,d=((n%7)+7)%7;const o=(PRE[k.preset]||PRE.week)[2](d,w);return k.swap?flip(o):o}
-const who=(k,t)=>k.edits[iso(t)]||base(k,t);
+const whoR=(k,t)=>k.edits[iso(t)]||base(k,t);
+const anchor=()=>{const s=parse(st.kids[0].start);return s-off(s,st.ws)*DAY};
+// in the sample month the 28-day cycle wraps: the day before day 1 is day 28
+const who=(k,t)=>{if(!st.cycle)return whoR(k,t);const a=anchor();return whoR(k,a+((((t-a)/DAY)%28+28)%28)*DAY)};
+const range=()=>{if(st.cycle){const a=anchor();return [a,a+27*DAY]}return [Date.UTC(st.y,st.m,1),Date.UTC(st.y,st.m+1,0)]};
+const holOn=()=>HOL&&!st.cycle&&st.hol.length;
 const home=t=>st.kids.map(k=>who(k,t)==='a');
 const kind=t=>{const h=home(t),n=h.filter(Boolean).length;return n===h.length?'all':n===0?'none':'some'};
 const match=t=>fm?kind(t)===fm:fk.every(j=>st.kids[j]&&who(st.kids[j],t)==='a');
@@ -271,26 +244,35 @@ const isWE=t=>WEEKEND.includes(new Date(t).getUTCDay());
 const dd=n=>n===0?'–':n===1?'יום אחד':n===2?'יומיים':n+' ימים';
 
 function renderCal(){
-  const first=Date.UTC(st.y,st.m,1),last=Date.UTC(st.y,st.m+1,0),start=first-off(first,st.ws)*DAY,cells=Math.ceil(((last-start)/DAY+1)/7)*7;
-  const t0=new Date(first).toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'});
-  $('mtitle').textContent=t0;$('ptitle').textContent=t0+' במספרים';
-  if(st.view>=st.kids.length)st.view=-1;
-  const solo=st.view>=0;
-  $('views').innerHTML='<button data-v="-1" aria-pressed="'+!solo+'">הבית שלנו</button><span class="lbl">עריכת סידור:</span>'+st.kids.map((c,j)=>'<button data-v="'+j+'" aria-pressed="'+(st.view===j)+'" style="--kc:var(--k'+c.c+')"><i></i>'+esc(kname(c,j))+'</button>').join('');
-  $('hint').textContent=solo?'':'כדי לשנות ימים, בחרו סידור תחת "עריכת סידור".';
-  $('editing').hidden=!solo;
-  if(solo){const c=st.kids[st.view];$('editing').style.setProperty('--kc','var(--k'+c.c+')');$('edtxt').textContent='עורכים את הסידור של '+kname(c,st.view)+' · לחיצה על יום מעבירה אותו לבית השני או חזרה'}
+  const [first,last]=range(),start=first-off(first,st.ws)*DAY,cells=Math.ceil(((last-start)/DAY+1)/7)*7;
+  const t0=st.cycle?'חודש לדוגמה (4 שבועות)':new Date(first).toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'});
+  $('mtitle').textContent=t0;$('ptitle').textContent=st.cycle?'4 השבועות במספרים':t0+' במספרים';
+  $('v-cyc').setAttribute('aria-pressed',st.cycle);$('v-cal').setAttribute('aria-pressed',!st.cycle);
+  $('nav').hidden=st.cycle;
+  on=on.filter(j=>j<st.kids.length);if(on.length===st.kids.length)on=[];
+  st.view=on.length===1?on[0]:-1;
+  const solo=st.view>=0,shownAll=!on.length;
+  $('views').innerHTML=st.kids.map((c,j)=>'<button data-v="'+j+'" aria-pressed="'+(shownAll||on.includes(j))+'" style="--kc:var(--k'+c.c+')"><i></i>'+esc(kname(c,j))+'</button>').join('');
+  // first visit (nothing set yet): all switches look off; once there is a plan, "all shown" looks like all on
+  const hasPlan=st.kids.some(k=>k.preset!=='blank'||Object.keys(k.edits).length);
+  $('views').querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',on.includes(+b.dataset.v)||(shownAll&&hasPlan)));
+  const setLink=' להוספת סידור או לשינוי שמות: <button class="linkbtn" id="open-set">התאמה אישית</button>';
+  $('howto').style.removeProperty('--kc');
+  if(solo){const c=st.kids[st.view];$('howto').style.setProperty('--kc','var(--k'+c.c+')');
+    $('howto').innerHTML='עורכים את <b>'+esc(kname(c,st.view))+'</b>. סמנו בלחיצה את הימים שבהם הילדים בסידור הזה נמצאים אצלכם. לחיצה נוספת על הסידור מחזירה את כל הסידורים.'}
+  else if(shownAll)$('howto').innerHTML='לחצו על הסידור הנבחר כדי לערוך אותו. כשהוא דולק, סמנו בלחיצה את הימים שבהם הילדים בסידור הזה נמצאים אצלכם.'+setLink;
+  else $('howto').innerHTML='מוצגים רק הסידורים הדלוקים. כדי לערוך, השאירו סידור אחד דולק. כיבוי של כל הסידורים מחזיר את כולם.';
   $('grid').classList.toggle('solo',solo);
-  const shown=solo?[st.view]:st.kids.map((_,j)=>j);
+  const shown=shownAll?st.kids.map((_,j)=>j):on.slice().sort();
   let h=[0,1,2,3,4,5,6].map(i=>'<div class="wd" role="columnheader">'+WD[(st.ws+i)%7]+'</div>').join('');
   for(let i=0;i<cells;i++){
-    const t=start+i*DAY,k=iso(t),inM=new Date(t).getUTCMonth()===st.m;
-    const bars=shown.map(j=>{const c=st.kids[j];return '<span class="bar'+(who(c,t)==='a'?' in':'')+'" style="--kc:var(--k'+c.c+')"></span>'}).join('');
+    const t=start+i*DAY,k=iso(t),inM=st.cycle||new Date(t).getUTCMonth()===st.m;
+    const bars=shown.map(j=>{const c=st.kids[j];return '<span class="lbar'+(who(c,t)==='a'?' in':'')+'" style="--kc:var(--k'+c.c+')"></span>'}).join('');
     const inNames=shown.filter(j=>who(st.kids[j],t)==='a').map(j=>kname(st.kids[j],j));
-    const dl=new Date(t).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', '+(inNames.length?'בבית: '+inNames.join(', '):'אין ילדים בבית')+(HOL&&st.hol.length?(()=>{const x=HOL.day(t,st.hol);return (x.tags.length?', '+x.tags.join(', '):'')+(x.vac?', חופשה':'')})():'');
-    const cls='day'+(inM?'':' out')+(t===TODAY?' today':'')+(solo&&st.kids[st.view].edits[k]?' ed':'')+(active()&&!match(t)?' dim':'')+(HOL&&st.hol.length&&HOL.day(t,st.hol).vac?' hv':'');
-    const hd=HOL&&st.hol.length?HOL.day(t,st.hol):null;
-    const inner='<span class="top-r"><span class="n">'+new Date(t).getUTCDate()+'</span>'+(hd&&hd.tags.length?'<span class="hol">'+esc(hd.tags[0])+'</span>':'')+'</span><span class="bars">'+bars+'</span>';
+    const dl=(st.cycle?'יום '+(i+1):new Date(t).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}))+', '+(inNames.length?'בבית: '+inNames.join(', '):'אין ילדים בבית')+(holOn()?(()=>{const x=HOL.day(t,st.hol);return (x.tags.length?', '+x.tags.join(', '):'')+(x.vac?', חופשה':'')})():'');
+    const cls='lday'+(inM?'':' out')+(t===TODAY&&!st.cycle?' today':'')+(solo&&st.kids[st.view].edits[k]?' ed':'')+(active()&&!match(t)?' dim':'')+(holOn()&&HOL.day(t,st.hol).vac?' hv':'');
+    const hd=holOn()?HOL.day(t,st.hol):null;
+    const inner='<span class="top-r"><span class="n">'+(st.cycle?i+1:new Date(t).getUTCDate())+'</span>'+(hd&&hd.tags.length?'<span class="hol">'+esc(hd.tags[0])+'</span>':'')+'</span><span class="bars">'+bars+'</span>';
     h+=solo?'<button class="'+cls+'" role="gridcell" data-t="'+t+'" aria-label="'+esc(dl)+'">'+inner+'</button>':'<div class="'+cls+'" role="gridcell" aria-label="'+esc(dl)+'">'+inner+'</div>';
   }
   $('grid').innerHTML=h;holList(first,last);stats(first,last);save();
@@ -298,7 +280,7 @@ function renderCal(){
 
 function holList(first,last){
   const el=$('hlist');
-  if(!HOL||!st.hol.length){el.hidden=true;el.innerHTML='';return}
+  if(!holOn()){el.hidden=true;el.innerHTML='';return}
   const L=HOL.list(first,last,st.hol);el.hidden=false;
   el.innerHTML='<p class="hl-t">חגים וחופשות החודש</p>'+(L.length?'<ul>'+L.map(r=>'<li class="'+(r.vac?'v':'m')+'"><span class="hk" aria-hidden="true"></span><b dir="ltr">'+r.when+'</b> '+esc(r.name)+'</li>').join('')+'</ul>':'<p class="hl-e">אין החודש חגים או חופשות מהסוגים שנבחרו.</p>')+
     (st.hol.includes('school')&&last>HOL.schoolUntil?'<p class="hl-e">חופשות בית הספר מעודכנות עד סוף שנת הלימודים תשפ״ז.</p>':'');
@@ -320,7 +302,7 @@ function stats(first,last){
   $('s-runall').textContent=dd(run.all);$('s-runnone').textContent=dd(run.none);
   $('s-weall').textContent=we.all;$('s-wenone').textContent=we.none;$('s-ho').textContent=ho;$('s-ho2').textContent=ho2;
   const tot=(last-first)/DAY+1;
-  $('s-kids').innerHTML=st.kids.map((k,j)=>'<button class="kbtn" data-fk="'+j+'" aria-pressed="'+fk.includes(j)+'"><span><i class="kd" style="--kc:var(--k'+k.c+')"></i>'+esc(kname(k,j))+' בבית</span><b>'+kids[j]+' מתוך '+tot+'</b></button>').join('');
+  $('s-kids').innerHTML=st.kids.map((k,j)=>'<div class="kbtn"><span><i class="kd" style="--kc:var(--k'+k.c+')"></i>'+esc(kname(k,j))+' בבית</span><b>'+kids[j]+' מתוך '+tot+'</b></div>').join('');
   document.querySelectorAll('.big [data-m]').forEach(b=>b.setAttribute('aria-pressed',fm===b.dataset.m));
   let mc=0;for(let t=first;t<=last;t+=DAY)if(match(t))mc++;
   $('fbar').hidden=!active();
@@ -330,7 +312,7 @@ function stats(first,last){
 function renderKids(){
   const opts=Object.entries(PRE).map(([v,p])=>'<option value="'+v+'">'+esc(p[0])+'</option>').join('');
   $('klist').innerHTML=st.kids.map((k,j)=>'<div class="kcard" style="--kc:var(--k'+k.c+')" data-j="'+j+'">'+
-    '<div class="krow"><label>שם הילד או הילדים<input data-f="name" maxlength="20" value="'+esc(k.name)+'"></label>'+(st.kids.length>1?'<button class="btn rm" data-rm="'+j+'" aria-label="הסרת '+esc(kname(k,j))+'">הסרה</button>':'')+'</div>'+
+    '<div class="krow"><label>שם הילד או הילדים<input data-f="name" maxlength="20" placeholder="'+esc(kname({name:''},j))+'" value="'+esc(k.name)+'"></label>'+(st.kids.length>1?'<button class="cbtn rm" data-rm="'+j+'" aria-label="הסרת '+esc(kname(k,j))+'">הסרה</button>':'')+'</div>'+
     '<label>הסידור<select data-f="preset">'+opts+'</select></label>'+
     '<p class="pdesc">'+esc(PRE[k.preset][1]).replace(/(\d(?:-\d)+)/g,'<span class="mn" dir="ltr">$1</span>')+'</p>'+
     '<div class="krow"><label>תחילת הסידור<input type="date" data-f="start" value="'+k.start+'"></label>'+
@@ -350,9 +332,9 @@ $('klist').addEventListener('change',e=>{
 });
 $('klist').addEventListener('click',e=>{
   if(e.target.id==='add'&&st.kids.length<MAX){push();const used=st.kids.map(k=>k.c),c=[0,1,2,3].find(x=>!used.includes(x));
-    st.kids.push({c,name:'',start:iso(Date.UTC(st.y,st.m,1)-off(Date.UTC(st.y,st.m,1),st.ws)*DAY),preset:'2255',swap:false,edits:{}});renderKids();renderCal();
+    st.kids.push({c,name:'',start:iso(Date.UTC(st.y,st.m,1)-off(Date.UTC(st.y,st.m,1),st.ws)*DAY),preset:'blank',swap:false,edits:{}});renderKids();renderCal();
     $('klist').querySelectorAll('[data-f=name]')[st.kids.length-1]?.focus();return}
-  const rm=e.target.dataset.rm;if(rm!==undefined){push();st.kids.splice(+rm,1);fk=[];renderKids();renderCal()}
+  const rm=e.target.dataset.rm;if(rm!==undefined){push();st.kids.splice(+rm,1);fk=[];on=[];renderKids();renderCal()}
 });
 document.querySelector('.panel').addEventListener('click',e=>{
   const m=e.target.closest('[data-m]'),k=e.target.closest('[data-fk]');
@@ -362,17 +344,21 @@ document.querySelector('.panel').addEventListener('click',e=>{
   else return;
   renderCal();
 });
-$('back').onclick=()=>{st.view=-1;renderCal()};
-$('views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;st.view=+b.dataset.v;renderCal()});
+// first press isolates an arrangement (and opens it for editing); later presses add or remove arrangements; switching the last one off shows all again
+$('views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=+b.dataset.v;
+  on=!on.length?[v]:on.includes(v)?on.filter(x=>x!==v):[...on,v];renderCal()});
+$('howto').addEventListener('click',e=>{if(e.target.id!=='open-set')return;const d=$('settings');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 $('grid').addEventListener('click',e=>{
-  const b=e.target.closest('button.day');if(!b||st.view<0)return;
-  const k=st.kids[st.view],t=+b.dataset.t,key=iso(t),tgt=flip(who(k,t));push();
+  const b=e.target.closest('button.lday');if(!b||st.view<0)return;
+  const k=st.kids[st.view],t=+b.dataset.t,key=iso(t),tgt=flip(whoR(k,t));push();
   if(tgt===base(k,t))delete k.edits[key];else k.edits[key]=tgt;
-  renderCal();$('grid').querySelector('button.day[data-t="'+t+'"]')?.focus();
+  renderCal();$('grid').querySelector('button.lday[data-t="'+t+'"]')?.focus();
 });
 $('prev').onclick=()=>{st.m--;if(st.m<0){st.m=11;st.y--}renderCal()};
 $('next').onclick=()=>{st.m++;if(st.m>11){st.m=0;st.y++}renderCal()};
-$('today').onclick=()=>{st.y=now.getFullYear();st.m=now.getMonth();renderCal()};
+$('today').onclick=()=>{st.cycle=false;st.y=now.getFullYear();st.m=now.getMonth();renderCal()};
+$('v-cyc').onclick=()=>{st.cycle=true;renderCal();track('sample-month')};
+$('v-cal').onclick=()=>{st.cycle=false;renderCal()};
 $('undo').onclick=()=>{const p=hist.pop();if(p)st.kids=JSON.parse(p);$('undo').disabled=!hist.length;renderKids();renderCal()};
 $('reset').onclick=()=>{push();st.kids.forEach(k=>k.edits={});renderCal()};
 $('ws').value=st.ws;$('ws').onchange=e=>{push();st.ws=+e.target.value;renderCal()};
