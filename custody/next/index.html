@@ -22,10 +22,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css?v=19">
-<link rel="stylesheet" href="planner.css?v=10">
+<link rel="stylesheet" href="planner.css?v=11">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <script src="../holidays.js?v=1" defer></script>
-<script src="planner.js?v=10" defer></script>
+<script src="export.js?v=1" defer></script>
+<script src="planner.js?v=11" defer></script>
+<script src="layers.js?v=1" defer></script>
+<script src="home.js?v=1" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -109,13 +112,19 @@
 </head>
 <body>
 <main class="cp">
-  <p style="background:#FBE7A1;color:#2B1E14;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px">גרסת בדיקה. הכלי הרגיל נמצא בכתובת <a href="../" style="color:inherit">vickatz.com/custody</a></p>
+  <p style="background:#FBE7A1;color:#2B1E14;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px">גרסת בדיקה. הכלים הרגילים: <a href="../" style="color:inherit">סידור אחד</a> · <a href="../layers/" style="color:inherit">כמה סידורים</a></p>
   <h1>סימולטור הורות משותפת</h1>
   <p class="sub">כלי חינמי לתכנון זמני השהות בין שני הבתים. בלי הרשמה, והמידע נשאר רק בדפדפן שלך.</p>
-  <nav class="mode" aria-label="סוג התכנון">
-    <span aria-current="page">סידור אחד</span>
-    <a href="../layers/">כמה סידורים <small>משפחה מעורבת</small></a>
-  </nav>
+  <section class="card count" aria-labelledby="cnt-q">
+    <p class="cnt-q" id="cnt-q">כמה סידורי שהות יש בבית שלכם?</p>
+    <div class="cnt" role="radiogroup" aria-labelledby="cnt-q">
+      <button type="button" role="radio" data-n="1">1</button><button type="button" role="radio" data-n="2">2</button><button type="button" role="radio" data-n="3">3</button><button type="button" role="radio" data-n="4">4</button>
+    </div>
+    <p class="cnt-x">סידור הוא חלוקת זמנים אחת בין שני בתים. ילדים שעוברים יחד בין אותם שני בתים הם סידור אחד.</p>
+    <p class="cnt-x" id="cnt-l"></p>
+  </section>
+
+  <div id="m1">
 
   <section class="card pick">
     <label class="pick-l" for="preset">בחירת מודל חלוקת זמנים</label>
@@ -206,6 +215,91 @@
         </div>
       </section>
     </aside>
+  </div>
+
+  </div>
+
+  <div id="mN" hidden>
+  <div class="layout">
+    <div class="cal card">
+      <div class="month">
+        <h2 id="L-mtitle"></h2>
+        <div class="nav" id="L-nav">
+          <button class="cbtn arrow" id="L-prev" aria-label="החודש הקודם">‹</button>
+          <button class="cbtn" id="L-today">היום</button>
+          <button class="cbtn arrow" id="L-next" aria-label="החודש הבא">›</button>
+        </div>
+      </div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="תצוגה">
+          <button id="L-v-cyc" aria-pressed="true">חודש לדוגמה</button>
+          <button id="L-v-cal" aria-pressed="false">לוח שנה</button>
+        </div>
+      </div>
+      <p class="howto" id="L-howto"></p>
+      <div class="views" id="L-views" role="group" aria-label="הסידורים בלוח"></div>
+      <div class="grid" id="L-grid" role="grid" aria-label="לוח"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--c-mute)"></i>פס צבוע: הילדים של הסידור בבית</span>
+        <span><i class="sw" style="background:var(--c-off)"></i>פס אפור: בבית השני</span>
+      </div>
+      <div class="hlist" id="L-hlist" hidden></div>
+      <div class="tools edit">
+        <button class="cbtn" id="L-reset">איפוס שינויים</button>
+        <button class="cbtn" id="L-undo" disabled>ביטול פעולה</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="card names">
+        <details class="set" id="L-settings">
+          <summary><span>התאמה אישית: הסידורים, השמות, חגים ועוד</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="note">את מספר הסידורים בוחרים בראש העמוד. הנתונים נשמרים רק בדפדפן הזה.</p>
+          <div class="klist" id="L-klist"></div>
+          <div class="fields">
+            <label>היום הראשון בשבוע<select id="L-ws"><option value="0">יום ראשון</option><option value="1">יום שני</option></select></label>
+          </div>
+          <div class="holpick" role="group" aria-labelledby="L-holpick-t">
+            <p class="hp-t" id="L-holpick-t">חגים וחופשות בלוח</p>
+            <div class="hcks" id="L-holsel"></div>
+            <p class="hint">החגים מוצגים בלוח שנה בלבד, ולא משנים את הסידורים. תאריכי החגים המוסלמיים משוערים, כי הם תלויים בראיית הירח. חופשות בית הספר לפי לוח משרד החינוך לבתי ספר יסודיים.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel card" aria-live="polite">
+        <h3 id="L-ptitle"></h3>
+        <div class="big">
+          <button data-m="all"><b id="L-s-all"></b><small>כולם בבית</small></button>
+          <button data-m="some"><b id="L-s-some"></b><small>חלק מהילדים</small></button>
+          <button data-m="none"><b id="L-s-none"></b><small>בלי ילדים</small></button>
+        </div>
+        <p class="ftip">לחיצה על אחד המספרים מדגישה בלוח את הימים שמתאימים לו.</p>
+        <dl class="lrows">
+          <dt>הרצף הארוך ביותר שכולם יחד</dt><dd id="L-s-runall"></dd>
+          <dt>הרצף הארוך ביותר בלי ילדים</dt><dd id="L-s-runnone"></dd>
+          <dt>ימי סופ״ש (שישי ושבת) שכולם בבית</dt><dd id="L-s-weall"></dd>
+          <dt>ימי סופ״ש בלי ילדים</dt><dd id="L-s-wenone"></dd>
+          <dt>ימים עם מעבר</dt><dd id="L-s-ho"></dd>
+          <dt>ימים עם יותר ממעבר אחד</dt><dd id="L-s-ho2"></dd>
+          <div class="sep"></div>
+        </dl>
+        <div class="kbtns" id="L-s-kids"></div>
+        <div class="fbar" id="L-fbar" hidden><span id="L-fcount"></span><button class="cbtn" id="L-fclear">ניקוי הסינון</button></div>
+      </section>
+
+      <section class="card">
+        <p class="group-t">שיתוף וייצוא</p>
+        <div class="tools two">
+          <button class="cbtn" id="L-share">שיתוף בקישור</button>
+          <button class="cbtn" id="L-png">הורדה כתמונה</button>
+          <button class="cbtn" id="L-ics">ייצוא ליומן</button>
+          <button class="cbtn" id="L-print">הדפסה</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
   </div>
 
   <div class="guide">

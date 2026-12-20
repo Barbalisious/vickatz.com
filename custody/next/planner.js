@@ -184,7 +184,7 @@ $('v-cyc').onclick=()=>{st.cycle=true;render();track('sample-month')};
 $('swap').onclick=()=>{push();st.swap=!st.swap;for(const k in st.edits)st.edits[k]=flip(st.edits[k]);for(const k in st.tpl)st.tpl[k]=flip(st.tpl[k]);render()};
 $('reset').onclick=()=>{push();if(st.cycle)st.tpl={};else st.edits={};render()};
 $('undo').onclick=()=>{const p=hist.pop();if(p)Object.assign(st,JSON.parse(p));$('undo').disabled=!hist.length;render()};
-addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();$('undo').click()}});
+addEventListener('keydown',e=>{if($('m1')&&$('m1').hidden)return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();$('undo').click()}});
 $('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;
 // same-name pairs (Mom · Mom) get a numbered suffix so the two parents stay distinguishable
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let [x,y]=b.dataset.q.split('|');if(x===y){x+=' 1';y+=' 2'}st.n1=$('n1').value=x;st.n2=$('n2').value=y;render()});
@@ -212,21 +212,27 @@ $('share').onclick=async()=>{
 if(location.hash.startsWith('#p=')){
   try{const o=dec(location.hash.slice(3));
     if(o.p&&PRE[o.p]){st.n1=o.a??st.n1;st.n2=o.b??st.n2;st.start=o.s||st.start;st.ws=o.k===0||o.k===1?o.k:st.ws;st.preset=o.p;st.swap=!!o.w;st.edits=o.e&&typeof o.e==='object'?o.e:{};st.tpl=okTpl(o.t);if(Array.isArray(o.h))st.hol=o.h;st.cycle=false;
-      $('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;setTimeout(()=>toast(T.opened),300);track('open-shared')}
+      $('n1').value=st.n1;$('n2').value=st.n2;$('start').value=st.start;setTimeout(()=>toast(T.opened),300);track('open-shared');window.CP_SHARED_1=true}
   }catch(e){setTimeout(()=>toast(T.badLink),300)}
   history.replaceState(null,'',location.pathname+location.search);
 }
 
-// calendar export: one all-day event per stretch, 12 months from the visible period (never before the start date)
+// calendar export: a dialog picks the dates, whose days, and an optional name for the event titles (export.js)
 $('ics').onclick=()=>{
-  const [first]=range(),from=Math.max(st.cycle?first:Date.UTC(st.y,st.m,1),parse(st.start)),to=Date.UTC(new Date(from).getUTCFullYear(),new Date(from).getUTCMonth()+12,1);
-  const f=t=>iso(t).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//vickatz.com//custody planner//'+LANG.toUpperCase(),'CALSCALE:GREGORIAN','X-WR-CALNAME:'+T.title];
-  let s=from,cur=who(from);
-  for(let t=from+DAY;t<=to;t+=DAY){const w=t<to?who(t):null;if(w!==cur){L.push('BEGIN:VEVENT','UID:'+f(s)+'-'+cur+'@vickatz.com','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+f(s),'DTEND;VALUE=DATE:'+f(t),'SUMMARY:'+T.at+name(cur).replace(/[,;\\]/g,' '),'TRANSP:TRANSPARENT','END:VEVENT');s=t;cur=w}}
-  L.push('END:VCALENDAR');
-  download(new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'}),'custody-plan.ics');
-  toast(T.icsDone);track('ics');
+  if(!window.CPX){toast(T.badLink);return}
+  const [first]=range(),m0=st.cycle?Date.UTC(new Date(Math.max(TODAY,parse(st.start))).getUTCFullYear(),new Date(Math.max(TODAY,parse(st.start))).getUTCMonth(),1):Date.UTC(st.y,st.m,1);
+  CPX.open({title:'ייצוא ליומן',intro:'כל רצף של ימים אצל אותו הורה יהפוך לאירוע של יום שלם ביומן.',
+    range:{from:m0,to:CPX.monthEnd(m0)},
+    groups:[{name:'days',label:'אילו ימים לייצא',type:'radio',options:[{v:'ab',label:'הימים של שני ההורים',on:true},{v:'a',label:'רק הימים אצל '+name('a'),color:'var(--c-a)'},{v:'b',label:'רק הימים אצל '+name('b'),color:'var(--c-b)'}]}],
+    text:{name:'kid',label:'שם בכותרת האירוע (לא חובה)',placeholder:'למשל: בר'},
+    tip:'כדאי לייבא ליומן נפרד ב-Google Calendar. כך אם משהו ישתנה, אפשר למחוק את כל הייבוא בלחיצה אחת ולייבא מחדש.',
+    ok:'ייצוא',
+    onOk:v=>{
+      const pre=v.kid?v.kid+': ':'';
+      const ev=CPX.runs(v.from,v.to,who).filter(r=>v.days==='ab'||r.v===v.days).map(r=>({s:r.s,e:r.e,title:pre+T.at+name(r.v),uid:r.v}));
+      CPX.ics(T.title+(v.kid?' – '+v.kid:''),ev,'custody-'+CPX.iso(v.from)+'.ics');
+      toast(T.icsDone);track('ics-'+v.days+(v.kid?'-named':''));
+    }});
 };
 function download(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
@@ -264,5 +270,13 @@ $('png').onclick=async()=>{
 };
 $('print').onclick=()=>{track('print');print()};
 
+// the page's count question (home.js) hands the plan to and from the several-arrangements view
+window.CPS={
+  get(){return JSON.parse(JSON.stringify(st))},
+  load(p){Object.assign(st,{start:p.start,preset:PRE[p.preset]?p.preset:'blank',swap:!!p.swap,edits:p.edits||{},tpl:p.tpl||{},ws:p.ws===1?1:0,hol:p.hol||st.hol,cycle:!!p.cycle,y:p.y,m:p.m});
+    $('start').value=st.start;if(HOL)$('holsel').querySelectorAll('input').forEach(i=>i.checked=st.hol.includes(i.value));render()},
+  render,
+  openSettings(){const d=$('settings');d.open=true;d.scrollIntoView({block:'start'})}
+};
 render();
 })();
